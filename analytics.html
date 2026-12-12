@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics &amp; Reports — PCOS Wellness Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <a class="brand-lockup" href="index.html">
+          <img src="assets/logo.png" alt="PCOS Wellness Tracker Logo" />
+          <div class="brand-title"><strong>PCOS</strong><span>Wellness Tracker</span></div>
+        </a>
+        <nav class="sidebar-nav">
+          <a class="nav-item" href="dashboard.html"><span>&#8962;</span><span>Dashboard</span></a>
+          <a class="nav-item" href="cycle.html"><span>&#128338;</span><span>Cycle Tracking</span></a>
+          <a class="nav-item" href="symptoms.html"><span>&#127800;</span><span>Symptom Tracker</span></a>
+          <a class="nav-item" href="wellness.html"><span>&#128156;</span><span>Daily Wellness</span></a>
+          <a class="nav-item" href="mood-medication.html"><span>&#128138;</span><span>Mood &amp; Medication</span></a>
+          <a class="nav-item active" href="analytics.html"><span>&#128202;</span><span>Analytics &amp; Reports</span></a>
+          <a class="nav-item" href="professionals.html"><span>&#129658;</span><span>Find Professionals</span></a>
+          <a class="nav-item" href="community.html"><span>&#128172;</span><span>Community Forum</span></a>
+        </nav>
+      </div>
+      <div>
+        <div class="support-box">
+          <strong>Need support?</strong>
+          <p>Connect with the community or a professional.</p>
+        </div>
+        <a class="nav-item" href="login.html"><span>&#10162;</span><span>Logout</span></a>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <div class="topbar">
+        <div>
+          <h1 class="page-title">Wellness analytics &amp; reports</h1>
+          <p class="page-subtitle">Explore daily, weekly and monthly trends from your recorded information.</p>
+        </div>
+        <div class="topbar-right">
+          <a class="avatar-pill" href="dashboard.html">
+            <img src="assets/avatar.png" alt="User avatar" />
+            <span id="topbar-user-name">User</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="filter-pills">
+        <button type="button" class="pill-tab" data-range="Daily">Daily</button>
+        <button type="button" class="pill-tab active" data-range="Weekly">Weekly</button>
+        <button type="button" class="pill-tab" data-range="Monthly">Monthly</button>
+        <button type="button" class="pill-tab" id="download-pdf-btn">&#128196; Download PDF</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Cycle records</div>
+          <div class="kpi-value" id="an-cycles">0</div>
+          <a class="btn btn-soft btn-sm" style="margin-top:10px;" href="cycle.html">View details</a>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Symptom logs</div>
+          <div class="kpi-value" id="an-symptoms">0</div>
+          <a class="btn btn-soft btn-sm" style="margin-top:10px;" href="symptoms.html">View details</a>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Latest activity</div>
+          <div class="kpi-value" id="an-activity">--</div>
+          <a class="btn btn-soft btn-sm" style="margin-top:10px;" href="wellness.html">View details</a>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Average sleep</div>
+          <div class="kpi-value" id="an-sleep">0 hrs</div>
+          <a class="btn btn-soft btn-sm" style="margin-top:10px;" href="wellness.html">View details</a>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="card">
+          <h3 class="card-title">Hydration trends</h3>
+          <p class="page-subtitle" id="an-hydration-subtitle" style="font-size:13px;">Weekly water intake (litres)</p>
+          <div class="bar-chart" id="an-hydration-chart">
+            <div class="bar-col"><span class="bar-val">0.0</span><div class="bar-rect" style="height:4%;"></div><span class="bar-label">M</span></div>
+            <div class="bar-col"><span class="bar-val">0.0</span><div class="bar-rect" style="height:4%;"></div><span class="bar-label">T</span></div>
+            <div class="bar-col"><span class="bar-val">0.0</span><div class="bar-rect" style="height:4%;"></div><span class="bar-label">W</span></div>
+            <div class="bar-col"><span class="bar-val">0.0</span><div class="bar-rect" style="height:4%;"></div><span class="bar-label">T</span></div>
+            <div class="bar-col"><span class="bar-val">0.0</span><div class="bar-rect" style="height:4%;"></div><span class="bar-label">F</span></div>
+            <div class="bar-col"><span class="bar-val">0.0</span><div class="bar-rect" style="height:4%;"></div><span class="bar-label">S</span></div>
+            <div class="bar-col"><span class="bar-val">0.0</span><div class="bar-rect" style="height:4%;"></div><span class="bar-label">S</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Sleep patterns</h3>
+          <p class="page-subtitle" id="an-sleep-subtitle" style="font-size:13px;">Weekly hours of sleep per night</p>
+          <div class="bar-chart" id="an-sleep-chart">
+            <div class="bar-col"><span class="bar-val">0</span><div class="bar-rect pink" style="height:4%;"></div><span class="bar-label">M</span></div>
+            <div class="bar-col"><span class="bar-val">0</span><div class="bar-rect pink" style="height:4%;"></div><span class="bar-label">T</span></div>
+            <div class="bar-col"><span class="bar-val">0</span><div class="bar-rect pink" style="height:4%;"></div><span class="bar-label">W</span></div>
+            <div class="bar-col"><span class="bar-val">0</span><div class="bar-rect pink" style="height:4%;"></div><span class="bar-label">T</span></div>
+            <div class="bar-col"><span class="bar-val">0</span><div class="bar-rect pink" style="height:4%;"></div><span class="bar-label">F</span></div>
+            <div class="bar-col"><span class="bar-val">0</span><div class="bar-rect pink" style="height:4%;"></div><span class="bar-label">S</span></div>
+            <div class="bar-col"><span class="bar-val">0</span><div class="bar-rect pink" style="height:4%;"></div><span class="bar-label">S</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px;" id="analytics-symptoms-section">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Tracked Symptoms &amp; Frequency</h3>
+            <p class="page-subtitle" style="font-size:13px;">Selected symptoms recorded from your Symptom Tracker</p>
+          </div>
+          <a class="btn btn-soft btn-sm" href="symptoms.html">+ Log Symptoms</a>
+        </div>
+        <div class="tag-cloud" id="analytics-symptom-tags" style="margin-bottom:14px;"></div>
+        <div class="history-list" id="analytics-symptom-logs">
+          <p style="color:var(--muted);font-size:13.5px;margin:0;">No symptoms logged yet.</p>
+        </div>
+      </div>
+
+      <div class="banner banner-success">
+        <div>
+          <strong style="font-size:16px;display:block;margin-bottom:4px;">General wellness suggestions</strong>
+          <div id="an-suggestion-text">Start recording your cycle, hydration, sleep, and symptoms to see personalized suggestions.</div>
+          <small style="opacity:0.8;display:block;margin-top:6px;">General wellness prompts only; not medical diagnosis or treatment.</small>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
