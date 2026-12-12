@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Dashboard — PCOS Wellness Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <a class="brand-lockup" href="index.html">
+          <img src="assets/logo.png" alt="PCOS Wellness Tracker Logo" />
+          <div class="brand-title"><strong>PCOS</strong><span>Wellness Tracker</span></div>
+        </a>
+        <nav class="sidebar-nav">
+          <a class="nav-item active" href="dashboard.html"><span>&#8962;</span><span>Dashboard</span></a>
+          <a class="nav-item" href="cycle.html"><span>&#128338;</span><span>Cycle Tracking</span></a>
+          <a class="nav-item" href="symptoms.html"><span>&#127800;</span><span>Symptom Tracker</span></a>
+          <a class="nav-item" href="wellness.html"><span>&#128156;</span><span>Daily Wellness</span></a>
+          <a class="nav-item" href="mood-medication.html"><span>&#128138;</span><span>Mood &amp; Medication</span></a>
+          <a class="nav-item" href="analytics.html"><span>&#128202;</span><span>Analytics &amp; Reports</span></a>
+          <a class="nav-item" href="professionals.html"><span>&#129658;</span><span>Find Professionals</span></a>
+          <a class="nav-item" href="community.html"><span>&#128172;</span><span>Community Forum</span></a>
+        </nav>
+      </div>
+      <div>
+        <div class="support-box">
+          <strong>Need support?</strong>
+          <p>Connect with the community or a professional.</p>
+        </div>
+        <a class="nav-item" href="login.html" id="logout-link"><span>&#10162;</span><span>Logout</span></a>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <div class="topbar">
+        <div>
+          <h1 class="page-title">Good Morning, <span id="dash-user-name">User</span>! <img src="assets/wave.png" alt="" style="width:26px;vertical-align:middle;" /></h1>
+          <p class="page-subtitle">Here's your wellness overview</p>
+        </div>
+        <div class="topbar-right">
+          <a class="avatar-pill" href="dashboard.html">
+            <img src="assets/avatar.png" alt="User avatar" />
+            <span id="topbar-user-name">User</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label"><span class="kpi-dot" style="background:var(--blue)"></span> Water Intake</div>
+          <div class="kpi-value" id="dash-water">0.0 L / 2 L</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span class="kpi-dot" style="background:var(--primary-mid)"></span> Sleep</div>
+          <div class="kpi-value" id="dash-sleep">-- hrs</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span class="kpi-dot" style="background:#69b88d"></span> Activity</div>
+          <div class="kpi-value" id="dash-activity">--</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span class="kpi-dot" style="background:#e77f98"></span> Cycle Day</div>
+          <div class="kpi-value" id="dash-cycle">--</div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Your Wellness Progress</h2>
+              <div style="display:flex;gap:14px;font-size:12.5px;font-weight:600;color:var(--muted);">
+                <span><span class="kpi-dot" style="display:inline-block;background:var(--primary-deep)"></span> Cycle</span>
+                <span><span class="kpi-dot" style="display:inline-block;background:var(--blue)"></span> Sleep</span>
+                <span><span class="kpi-dot" style="display:inline-block;background:#e77f98"></span> Activity</span>
+              </div>
+            </div>
+            <svg id="dash-progress-svg" viewBox="0 0 600 220" style="width:100%;height:auto;display:block;">
+              <line x1="40" y1="20" x2="580" y2="20" stroke="#f0e8fc" />
+              <line x1="40" y1="70" x2="580" y2="70" stroke="#f0e8fc" />
+              <line x1="40" y1="120" x2="580" y2="120" stroke="#f0e8fc" />
+              <line x1="40" y1="170" x2="580" y2="170" stroke="#e5dff3" />
+              <text x="12" y="25" font-size="11" fill="#777287">100</text>
+              <text x="16" y="75" font-size="11" fill="#777287">75</text>
+              <text x="16" y="125" font-size="11" fill="#777287">50</text>
+              <text x="16" y="175" font-size="11" fill="#777287">0</text>
+              <text id="dash-chart-empty" x="310" y="102" text-anchor="middle" font-size="13" fill="#777287">No wellness records yet. Log your metrics to view progress.</text>
+              <text x="65" y="198" text-anchor="middle" font-size="12" fill="#777287">Mon</text>
+              <text x="147" y="198" text-anchor="middle" font-size="12" fill="#777287">Tue</text>
+              <text x="229" y="198" text-anchor="middle" font-size="12" fill="#777287">Wed</text>
+              <text x="311" y="198" text-anchor="middle" font-size="12" fill="#777287">Thu</text>
+              <text x="393" y="198" text-anchor="middle" font-size="12" fill="#777287">Fri</text>
+              <text x="475" y="198" text-anchor="middle" font-size="12" fill="#777287">Sat</text>
+              <text x="557" y="198" text-anchor="middle" font-size="12" fill="#777287">Sun</text>
+            </svg>
+          </div>
+
+          <div class="quick-actions">
+            <a class="btn btn-soft btn-sm" href="cycle.html">+ Add Cycle</a>
+            <a class="btn btn-soft btn-sm" href="symptoms.html">&#127800; Log Symptoms</a>
+            <a class="btn btn-soft btn-sm" href="wellness.html">+ Add Meal &amp; Activity</a>
+            <a class="btn btn-soft btn-sm" href="mood-medication.html">&#128138; Mood &amp; Medication</a>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Reminders</h2>
+              <a class="link-btn" href="mood-medication.html">View All &rarr;</a>
+            </div>
+            <div class="reminder-list">
+              <div class="reminder-item">
+                <img src="assets/water-drop.png" alt="Water" />
+                <div>
+                  <strong>Water Intake</strong>
+                  <span id="dash-water-note">No water intake recorded yet.</span>
+                </div>
+              </div>
+              <div class="reminder-item">
+                <img src="assets/pill.png" alt="Medication" />
+                <div>
+                  <strong id="dash-med-name">Medication Reminder</strong>
+                  <span id="dash-med-time">No reminders added yet.</span>
+                </div>
+              </div>
+              <div class="reminder-item">
+                <img src="assets/sleep.png" alt="Sleep" />
+                <div>
+                  <strong>Sleep Log</strong>
+                  <span id="dash-sleep-note">No sleep recorded yet.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Upcoming Appointment</h2>
+            </div>
+            <strong style="font-size:16px;color:var(--heading);display:block;margin-bottom:4px;" id="dash-appt-name">No appointment booked</strong>
+            <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);" id="dash-appt-date">Book a doctor or nutritionist consultation to see it here.</p>
+            <a class="link-btn" href="professionals.html">Find Professionals &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
