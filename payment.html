@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consultation Payment — PCOS Wellness Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <a class="brand-lockup" href="index.html">
+          <img src="assets/logo.png" alt="PCOS Wellness Tracker Logo" />
+          <div class="brand-title"><strong>PCOS</strong><span>Wellness Tracker</span></div>
+        </a>
+        <nav class="sidebar-nav">
+          <a class="nav-item" href="dashboard.html"><span>&#8962;</span><span>Dashboard</span></a>
+          <a class="nav-item" href="cycle.html"><span>&#128338;</span><span>Cycle Tracking</span></a>
+          <a class="nav-item" href="symptoms.html"><span>&#127800;</span><span>Symptom Tracker</span></a>
+          <a class="nav-item" href="wellness.html"><span>&#128156;</span><span>Daily Wellness</span></a>
+          <a class="nav-item" href="mood-medication.html"><span>&#128138;</span><span>Mood &amp; Medication</span></a>
+          <a class="nav-item" href="analytics.html"><span>&#128202;</span><span>Analytics &amp; Reports</span></a>
+          <a class="nav-item active" href="professionals.html"><span>&#129658;</span><span>Find Professionals</span></a>
+          <a class="nav-item" href="community.html"><span>&#128172;</span><span>Community Forum</span></a>
+        </nav>
+      </div>
+      <div>
+        <div class="support-box">
+          <strong>Need support?</strong>
+          <p>Connect with the community or a professional.</p>
+        </div>
+        <a class="nav-item" href="login.html"><span>&#10162;</span><span>Logout</span></a>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <div class="topbar" style="margin-bottom:12px;">
+        <div>
+          <h1 class="page-title">Consultation Payment</h1>
+          <p class="page-subtitle">Review your booking details and preview simulated payment &amp; confirmation.</p>
+        </div>
+        <div class="topbar-right">
+          <a class="btn btn-outline btn-sm" href="professionals.html">&larr; Back to Professionals</a>
+          <a class="avatar-pill" href="dashboard.html">
+            <img src="assets/avatar.png" alt="User avatar" />
+            <span id="topbar-user-name">User</span>
+          </a>
+        </div>
+      </div>
+
+      <div id="payment-empty-state" class="card hidden" style="max-width:560px;">
+        <h3 class="card-title">No pending consultation selected</h3>
+        <p class="page-subtitle" style="margin:6px 0 14px;">Please select a doctor or nutritionist and click Book Consultation first.</p>
+        <a class="btn btn-primary btn-sm" href="professionals.html">Go to Find Professionals</a>
+      </div>
+
+      <div id="payment-workspace" class="pro-bottom-grid">
+        <div class="card">
+          <h3 class="card-title">Choose Payment Method</h3>
+          <p class="page-subtitle" style="font-size:12.5px;margin:2px 0 12px;">Demo Preview Only: No real payment is charged and no real email is sent.</p>
+
+          <div class="filter-pills" style="margin-bottom:12px;">
+            <button type="button" class="pill-tab active" data-pay-method="Card">Credit / Debit Card</button>
+            <button type="button" class="pill-tab" data-pay-method="UPI">UPI</button>
+            <button type="button" class="pill-tab" data-pay-method="NetBanking">Net Banking</button>
+          </div>
+
+          <form id="payment-form" novalidate>
+            <input type="hidden" id="pay-method-input" value="Card" />
+
+            <div id="pay-panel-card">
+              <div class="form-group">
+                <label class="form-label" for="pay-card-name">Cardholder Name</label>
+                <input id="pay-card-name" type="text" class="input" placeholder="e.g., Riya Patel" />
+                <span class="field-error hidden" id="err-pay-card-name"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pay-card-num">Card Number</label>
+                <input id="pay-card-num" type="text" class="input" maxlength="19" placeholder="1234 5678 9012 3456" />
+                <span class="field-error hidden" id="err-pay-card-num"></span>
+              </div>
+              <div class="date-row">
+                <div class="form-group">
+                  <label class="form-label" for="pay-card-exp">Expiry (MM/YY)</label>
+                  <input id="pay-card-exp" type="text" class="input" maxlength="5" placeholder="08/28" />
+                  <span class="field-error hidden" id="err-pay-card-exp"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="pay-card-cvv">CVV</label>
+                  <input id="pay-card-cvv" type="password" class="input" maxlength="4" placeholder="123" />
+                  <span class="field-error hidden" id="err-pay-card-cvv"></span>
+                </div>
+              </div>
+            </div>
+
+            <div id="pay-panel-upi" class="hidden">
+              <div class="form-group">
+                <label class="form-label" for="pay-upi-id">UPI ID</label>
+                <input id="pay-upi-id" type="text" class="input" placeholder="e.g., username@okaxis" />
+                <span class="field-error hidden" id="err-pay-upi-id"></span>
+              </div>
+            </div>
+
+            <div id="pay-panel-netbanking" class="hidden">
+              <div class="form-group">
+                <label class="form-label" for="pay-bank">Select Bank</label>
+                <select id="pay-bank" class="select">
+                  <option value="">-- Choose your bank --</option>
+                  <option value="State Bank of India">State Bank of India</option>
+                  <option value="HDFC Bank">HDFC Bank</option>
+                  <option value="ICICI Bank">ICICI Bank</option>
+                  <option value="Axis Bank">Axis Bank</option>
+                  <option value="Kotak Mahindra Bank">Kotak Mahindra Bank</option>
+                </select>
+                <span class="field-error hidden" id="err-pay-bank"></span>
+              </div>
+            </div>
+
+            <button type="submit" id="pay-submit-btn" class="btn btn-primary btn-block" style="margin-top:6px;">
+              Confirm Demo Payment
+            </button>
+          </form>
+
+          <div id="payment-success" class="banner banner-success hidden"></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card">
+            <h3 class="card-title">Consultation Summary</h3>
+            <div class="pay-summary-pro">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div id="pay-pro-badge" class="pro-badge" style="margin-bottom:0;">DR</div>
+                <div>
+                  <strong id="pay-pro-name" style="color:var(--heading);font-size:15.5px;">Professional</strong>
+                  <div id="pay-pro-type" style="font-size:12.5px;color:var(--muted);">Specialist</div>
+                </div>
+              </div>
+              <span class="tag-pill" id="pay-status-pill">Pending Preview</span>
+            </div>
+
+            <div class="pay-summary-list">
+              <div class="pay-summary-row"><span>Appointment Date</span><strong id="pay-date">--</strong></div>
+              <div class="pay-summary-row"><span>Time Slot</span><strong id="pay-time">--</strong></div>
+              <div class="pay-summary-row"><span>Consultation Fee</span><strong id="pay-fee">&#8377;0</strong></div>
+              <div class="pay-summary-row"><span>Platform Charge</span><strong>Free</strong></div>
+              <div class="pay-summary-row pay-summary-total"><span>Total Payable</span><strong id="pay-total">&#8377;0</strong></div>
+            </div>
+          </div>
+
+          <!-- Simulated Confirmation Email Preview Card -->
+          <div id="booking-email-card" class="email-confirm-card hidden" style="margin-top:0;">
+            <div class="email-confirm-header">
+              <strong style="color:#1f5c3e;font-size:13.5px;">&#9993; Confirmation Email Preview (Simulated)</strong>
+              <span class="tag-pill" style="background:#dff5e8;color:#1f5c3e;">Demo Preview</span>
+            </div>
+            <div class="email-confirm-meta" id="booking-email-body"></div>
+            <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
+              <a href="professionals.html" class="btn btn-outline btn-sm">View Booked Consultations</a>
+              <a href="dashboard.html" class="btn btn-soft btn-sm">Go to Dashboard</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
