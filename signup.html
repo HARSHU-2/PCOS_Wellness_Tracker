@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up — PCOS Wellness Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-left">
+      <img src="Wellness brand panel.png" alt="PCOS Wellness Tracker — Take charge of your women's health" class="auth-brand-img" />
+    </aside>
+
+    <main class="auth-right">
+      <div class="auth-box">
+        <a class="auth-back-home" href="index.html">&larr; Back to Home</a>
+      <div class="auth-tabs">
+        <a class="auth-tab" href="login.html" style="text-align:center;">Login</a>
+        <a class="auth-tab active" href="signup.html" style="text-align:center;">Sign Up</a>
+      </div>
+      <div class="auth-heading">
+        <h2>Sign Up</h2>
+        <p>Enter your details to create a new account.</p>
+      </div>
+
+      <form id="signup-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="su-name">Full name</label>
+          <input id="su-name" name="fullName" type="text" class="input" placeholder="Enter your full name" />
+          <span class="field-error hidden" id="err-su-name"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="su-email">Email address</label>
+          <input id="su-email" name="email" type="email" class="input" placeholder="Enter your email" />
+          <span class="field-error hidden" id="err-su-email"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="su-pass">Password</label>
+          <div class="input-wrap">
+              <input id="su-pass" name="password" type="password" class="input" placeholder="Create a password (min 6 characters)" />
+              <button type="button" class="password-toggle" data-toggle-pass="su-pass">Show</button>
+          </div>
+            <span class="field-error hidden" id="err-su-pass"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="su-confirm">Confirm password</label>
+            <div class="input-wrap">
+              <input id="su-confirm" name="confirmPassword" type="password" class="input" placeholder="Re-enter your password" />
+              <button type="button" class="password-toggle" data-toggle-pass="su-confirm">Show</button>
+            </div>
+            <span class="field-error hidden" id="err-su-confirm"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Register as</label>
+            <div class="role-radios">
+              <label class="radio-inline"><input type="radio" name="role" value="User / Patient" /> User / Patient</label>
+              <label class="radio-inline"><input type="radio" name="role" value="Doctor" /> Doctor</label>
+              <label class="radio-inline"><input type="radio" name="role" value="Nutritionist" /> Nutritionist</label>
+            </div>
+            <span class="field-error hidden" id="err-su-role"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" style="padding:11px;">Create Account</button>
+        </form>
+
+        <div class="divider-or" style="margin:10px 0;">or</div>
+        <button type="button" id="google-login-btn" class="btn btn-outline btn-block">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+            <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.08.72-2.45 1.16-4.22 1.16-3.24 0-5.99-2.19-6.97-5.13H1.03v3.14C3.05 21.18 7.21 24 12 24Z"/>
+            <path fill="#FBBC05" d="M5.03 14.02A7.18 7.18 0 0 1 4.65 12c0-.7.13-1.39.38-2.02V6.84H1.03A12 12 0 0 0 0 12c0 1.94.46 3.77 1.03 5.16l4-3.14Z"/>
+            <path fill="#EA4335" d="M12 4.75c1.8 0 3.41.62 4.68 1.83l3.51-3.51C18.07 1.19 15.3 0 12 0 7.21 0 3.05 2.82 1.03 6.84l4 3.14C6.01 6.94 8.76 4.75 12 4.75Z"/>
+          </svg>
+          <span>Login using your Google account</span>
+        </button>
+
+        <div id="google-login-box" class="output-box hidden" style="margin-top:10px;">
+          <h4>Demo Google Sign-In</h4>
+          <p class="page-subtitle" style="font-size:12px;margin:0 0 8px;">Simulates Google sign-in locally without real OAuth.</p>
+          <form id="google-login-form" novalidate>
+            <div class="form-group" style="margin-bottom:8px;">
+              <input id="google-email" type="email" class="input" placeholder="Enter your Google email (e.g. name@gmail.com)" />
+              <span class="field-error hidden" id="err-google-email"></span>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="submit" class="btn btn-primary btn-sm">Continue with Google</button>
+              <button type="button" id="google-cancel-btn" class="btn btn-outline btn-sm">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="signup-success-msg" class="banner banner-success hidden">
+          <div>
+            <strong>Registration successful!</strong>
+            <div id="signup-success-text"></div>
+            <div style="margin-top:8px;">
+              <a class="btn btn-primary btn-sm" href="login.html">Proceed to Sign In &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <p style="text-align:center;font-size:13px;color:var(--muted);margin-top:12px;">
+          Already have an account? <a class="link-btn" href="login.html">Log In</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
