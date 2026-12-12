@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — PCOS Wellness Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-lockup">
+          <img src="assets/logo.png" alt="PCOS Wellness Tracker Logo" />
+          <div class="brand-title"><strong>PCOS</strong><span>Wellness Tracker</span></div>
+        </div>
+        <nav class="sidebar-nav">
+          <button type="button" class="nav-item active" data-admin-tab="overview"><span>&#9635;</span><span>Overview</span></button>
+          <button type="button" class="nav-item" data-admin-tab="users"><span>&#128101;</span><span>Manage Users</span></button>
+          <button type="button" class="nav-item" data-admin-tab="professionals"><span>&#129658;</span><span>Manage Professionals</span></button>
+          <button type="button" class="nav-item" data-admin-tab="forum"><span>&#128172;</span><span>Review Forum</span></button>
+        </nav>
+      </div>
+      <div>
+        <a class="nav-item" href="login.html" id="logout-link"><span>&#10162;</span><span>Logout</span></a>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <div class="topbar">
+        <div>
+          <span style="font-size:12.5px;color:var(--muted);font-weight:600;">Good morning</span>
+          <h1 class="page-title">Administrator dashboard</h1>
+          <p class="page-subtitle">Manage platform users, professionals, and community forum content.</p>
+        </div>
+        <div class="topbar-right">
+          <span class="avatar-pill" style="cursor:default;">
+            <img src="assets/avatar.png" alt="Admin avatar" />
+            <span id="topbar-user-name">Admin</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Registered users</div>
+          <div class="kpi-value" id="adm-users">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Active professionals</div>
+          <div class="kpi-value" id="adm-pros">2</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Community posts</div>
+          <div class="kpi-value" id="adm-posts">3</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Flagged content</div>
+          <div class="kpi-value" id="adm-flagged">0</div>
+        </div>
+      </div>
+
+      <div class="filter-pills">
+        <button type="button" class="pill-tab active" data-admin-tab="overview">Overview</button>
+        <button type="button" class="pill-tab" data-admin-tab="users">Manage users</button>
+        <button type="button" class="pill-tab" data-admin-tab="professionals">Manage professionals</button>
+        <button type="button" class="pill-tab" data-admin-tab="forum">Review forum</button>
+      </div>
+
+      <!-- Overview Panel -->
+      <div class="card" id="admin-panel-overview">
+        <div class="card-header">
+          <h2 class="card-title">Management areas</h2>
+        </div>
+        <table class="admin-table">
+          <tbody>
+            <tr><td><strong>User accounts</strong></td><td>Add, update, enable, or disable registered user accounts</td><td><button type="button" class="btn btn-soft btn-sm" data-admin-tab="users">Open</button></td></tr>
+            <tr><td><strong>Professionals</strong></td><td>Add, update, or delete doctor and nutritionist profiles</td><td><button type="button" class="btn btn-soft btn-sm" data-admin-tab="professionals">Open</button></td></tr>
+            <tr><td><strong>Forum moderation</strong></td><td>Review, add, update, flag, or delete community forum posts</td><td><button type="button" class="btn btn-soft btn-sm" data-admin-tab="forum">Open</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Manage Users Panel -->
+      <div class="card hidden" id="admin-panel-users">
+        <div class="card-header">
+          <h2 class="card-title">Manage Users</h2>
+          <button type="button" class="btn btn-primary btn-sm" id="adm-add-user-toggle">+ Add User</button>
+        </div>
+        <form id="adm-user-form" class="output-box hidden" style="margin-bottom:12px;" novalidate>
+          <input type="hidden" id="adm-user-edit-idx" value="-1" />
+          <h4 id="adm-user-form-title">Add User</h4>
+          <div class="date-row" style="grid-template-columns:1fr 1fr 0.8fr 0.7fr;align-items:start;">
+            <div class="form-group" style="margin-bottom:0;">
+              <input id="adm-u-name" type="text" class="input" placeholder="Full name" />
+              <span class="field-error hidden" id="err-adm-u-name"></span>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <input id="adm-u-email" type="email" class="input" placeholder="Email address" />
+              <span class="field-error hidden" id="err-adm-u-email"></span>
+            </div>
+            <select id="adm-u-role" class="select">
+              <option value="User / Patient">User / Patient</option>
+              <option value="Doctor">Doctor</option>
+              <option value="Nutritionist">Nutritionist</option>
+            </select>
+            <select id="adm-u-status" class="select">
+              <option value="Active">Active</option>
+              <option value="Disabled">Disabled</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <button type="submit" class="btn btn-primary btn-sm">Save User</button>
+            <button type="button" class="btn btn-outline btn-sm" id="adm-user-cancel">Cancel</button>
+          </div>
+        </form>
+        <div id="adm-users-table-wrap"></div>
+      </div>
+
+      <!-- Manage Professionals Panel -->
+      <div class="card hidden" id="admin-panel-professionals">
+        <div class="card-header">
+          <h2 class="card-title">Manage Professionals</h2>
+          <button type="button" class="btn btn-primary btn-sm" id="adm-add-pro-toggle">+ Add Professional</button>
+        </div>
+        <form id="adm-pro-form" class="output-box hidden" style="margin-bottom:12px;" novalidate>
+          <input type="hidden" id="adm-pro-edit-idx" value="-1" />
+          <h4 id="adm-pro-form-title">Add Professional</h4>
+          <div class="date-row" style="grid-template-columns:1fr 0.8fr 1fr 1fr 0.65fr;align-items:start;">
+            <div class="form-group" style="margin-bottom:0;">
+              <input id="adm-p-name" type="text" class="input" placeholder="Full name (e.g. Dr. Meera)" />
+              <span class="field-error hidden" id="err-adm-p-name"></span>
+            </div>
+            <select id="adm-p-type" class="select">
+              <option value="Doctor">Doctor</option>
+              <option value="Nutritionist">Nutritionist</option>
+            </select>
+            <div class="form-group" style="margin-bottom:0;">
+              <input id="adm-p-spec" type="text" class="input" placeholder="Specialty" />
+              <span class="field-error hidden" id="err-adm-p-spec"></span>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <input id="adm-p-focus" type="text" class="input" placeholder="Focus area" />
+              <span class="field-error hidden" id="err-adm-p-focus"></span>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <input id="adm-p-fee" type="number" min="1" max="50000" class="input" placeholder="Fee (₹)" />
+              <span class="field-error hidden" id="err-adm-p-fee"></span>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <button type="submit" class="btn btn-primary btn-sm">Save Professional</button>
+            <button type="button" class="btn btn-outline btn-sm" id="adm-pro-cancel">Cancel</button>
+          </div>
+        </form>
+        <div id="adm-pros-table-wrap"></div>
+      </div>
+
+      <!-- Review Forum Panel -->
+      <div class="card hidden" id="admin-panel-forum">
+        <div class="card-header">
+          <h2 class="card-title">Review Community Forum</h2>
+          <button type="button" class="btn btn-primary btn-sm" id="adm-add-post-toggle">+ Add Post</button>
+        </div>
+        <form id="adm-post-form" class="output-box hidden" style="margin-bottom:12px;" novalidate>
+          <input type="hidden" id="adm-post-edit-idx" value="-1" />
+          <h4 id="adm-post-form-title">Add Forum Post</h4>
+          <div class="date-row" style="grid-template-columns:0.8fr 0.8fr 1fr 1.5fr;align-items:start;">
+            <div class="form-group" style="margin-bottom:0;">
+              <input id="adm-f-author" type="text" class="input" placeholder="Author" />
+              <span class="field-error hidden" id="err-adm-f-author"></span>
+            </div>
+            <select id="adm-f-cat" class="select">
+              <option value="Discussion">Discussion</option>
+              <option value="Questions">Questions</option>
+            </select>
+            <div class="form-group" style="margin-bottom:0;">
+              <input id="adm-f-title" type="text" class="input" placeholder="Post title" />
+              <span class="field-error hidden" id="err-adm-f-title"></span>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <input id="adm-f-body" type="text" class="input" placeholder="Message content" />
+              <span class="field-error hidden" id="err-adm-f-body"></span>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <button type="submit" class="btn btn-primary btn-sm">Save Post</button>
+            <button type="button" class="btn btn-outline btn-sm" id="adm-post-cancel">Cancel</button>
+          </div>
+        </form>
+        <div id="adm-forum-table-wrap"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
