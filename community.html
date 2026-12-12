@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Forum — PCOS Wellness Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <a class="brand-lockup" href="index.html">
+          <img src="assets/logo.png" alt="PCOS Wellness Tracker Logo" />
+          <div class="brand-title"><strong>PCOS</strong><span>Wellness Tracker</span></div>
+        </a>
+        <nav class="sidebar-nav">
+          <a class="nav-item" href="dashboard.html"><span>&#8962;</span><span>Dashboard</span></a>
+          <a class="nav-item" href="cycle.html"><span>&#128338;</span><span>Cycle Tracking</span></a>
+          <a class="nav-item" href="symptoms.html"><span>&#127800;</span><span>Symptom Tracker</span></a>
+          <a class="nav-item" href="wellness.html"><span>&#128156;</span><span>Daily Wellness</span></a>
+          <a class="nav-item" href="mood-medication.html"><span>&#128138;</span><span>Mood &amp; Medication</span></a>
+          <a class="nav-item" href="analytics.html"><span>&#128202;</span><span>Analytics &amp; Reports</span></a>
+          <a class="nav-item" href="professionals.html"><span>&#129658;</span><span>Find Professionals</span></a>
+          <a class="nav-item active" href="community.html"><span>&#128172;</span><span>Community Forum</span></a>
+        </nav>
+      </div>
+      <div>
+        <div class="support-box">
+          <strong>Need support?</strong>
+          <p>Connect with the community or a professional.</p>
+        </div>
+        <a class="nav-item" href="login.html"><span>&#10162;</span><span>Logout</span></a>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <div class="topbar">
+        <div>
+          <h1 class="page-title">Community forum</h1>
+          <p class="page-subtitle">Connect with other members, ask questions and share experiences.</p>
+        </div>
+        <div class="topbar-right">
+          <a class="avatar-pill" href="dashboard.html">
+            <img src="assets/avatar.png" alt="User avatar" />
+            <span id="topbar-user-name">User</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="filter-pills">
+        <button type="button" class="pill-tab active" data-forum-filter="All">All discussions</button>
+        <button type="button" class="pill-tab" data-forum-filter="Questions">Questions</button>
+        <button type="button" class="pill-tab" data-forum-filter="Discussion">Experiences</button>
+      </div>
+
+      <div class="forum-layout">
+        <div id="forum-posts-list">
+          <article class="post-card" data-category="Questions">
+            <div class="post-author">Aarohi &bull; <span style="color:var(--muted);font-weight:500;">Questions</span></div>
+            <h3 class="post-title">How do you stay consistent with daily tracking?</h3>
+            <p class="post-body">I am trying to build a simple routine for recording sleep, hydration and activity. What works for you?</p>
+            <div class="post-meta">
+              <button type="button" class="link-btn like-btn">&#9825; Like (<span>12</span>)</button>
+              <span>12 replies</span>
+            </div>
+          </article>
+
+          <article class="post-card" data-category="Discussion">
+            <div class="post-author">Mira &bull; <span style="color:var(--muted);font-weight:500;">Discussion</span></div>
+            <h3 class="post-title">Sharing my weekly wellness routine</h3>
+            <p class="post-body">I started using reminders for water and sleep logging. It has helped me stay more consistent with my records.</p>
+            <div class="post-meta">
+              <button type="button" class="link-btn like-btn">&#9825; Like (<span>8</span>)</button>
+              <span>8 replies</span>
+            </div>
+          </article>
+
+          <article class="post-card" data-category="Questions">
+            <div class="post-author">Sana &bull; <span style="color:var(--muted);font-weight:500;">Questions</span></div>
+            <h3 class="post-title">Any tips for organizing meal records?</h3>
+            <p class="post-body">Looking for easy ways to keep track of meals and food patterns during a busy week.</p>
+            <div class="post-meta">
+              <button type="button" class="link-btn like-btn">&#9825; Like (<span>5</span>)</button>
+              <span>5 replies</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Start a discussion</h3>
+          <p class="page-subtitle" style="font-size:13px;margin:6px 0 14px;">Share a question or experience with the community.</p>
+
+          <form id="forum-post-form" style="margin-bottom:20px;" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="fp-cat">Category</label>
+              <select id="fp-cat" name="category" class="select">
+                <option value="Questions">Questions</option>
+                <option value="Discussion">Discussion</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fp-title">Post title</label>
+              <input id="fp-title" name="title" type="text" class="input" placeholder="Enter topic title" />
+              <span class="field-error hidden" id="err-fp-title"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fp-body">Message</label>
+              <textarea id="fp-body" name="body" rows="3" class="textarea" placeholder="Write your post..."></textarea>
+              <span class="field-error hidden" id="err-fp-body"></span>
+            </div>
+            <button type="submit" class="btn btn-soft btn-sm">Write a post</button>
+          </form>
+
+          <h4 style="margin:0 0 10px;font-size:15px;color:var(--heading);">Community guidelines</h4>
+          <ul style="margin:0;padding-left:18px;font-size:13px;color:var(--text);display:flex;flex-direction:column;gap:8px;">
+            <li>Be respectful and supportive</li>
+            <li>Avoid sharing private information</li>
+            <li>Do not post medical misinformation</li>
+            <li>Contact a professional for personal medical advice</li>
+          </ul>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
