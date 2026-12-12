@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mood, Stress &amp; Medication — PCOS Wellness Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="tracker-shell">
+    <header class="tracker-topbar">
+      <a class="back-dash-btn" href="dashboard.html">&larr; Back to Dashboard</a>
+      <div class="topbar-right">
+        <a class="avatar-pill" href="dashboard.html">
+          <img src="assets/avatar.png" alt="User avatar" />
+          <span id="topbar-user-name">User</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="tracker-body">
+      <aside class="step-rail">
+        <a class="step-item" href="cycle.html"><span class="step-num">1</span><span>Menstrual Cycle</span></a>
+        <a class="step-item" href="symptoms.html"><span class="step-num">2</span><span>Symptom Tracker</span></a>
+        <a class="step-item" href="wellness.html"><span class="step-num">3</span><span>Activity, Nutrition, Hydration &amp; Sleep</span></a>
+        <a class="step-item active" href="mood-medication.html"><span class="step-num">4</span><span>Mood, Stress &amp; Medication</span></a>
+        <div style="margin-top:auto;padding-top:14px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px;">
+          <a class="btn btn-soft btn-sm" href="analytics.html">View Analytics &amp; Reports &rarr;</a>
+          <a class="btn btn-outline btn-sm" href="professionals.html">Find Professionals</a>
+        </div>
+      </aside>
+
+      <section class="tracker-content">
+        <div class="topbar" style="margin-bottom:10px;">
+          <div>
+            <h1 class="page-title">Daily Wellness — Mood, Stress &amp; Medication</h1>
+            <p class="page-subtitle">Slide to choose your mood &amp; stress level and manage medication reminders.</p>
+          </div>
+        </div>
+
+        <div class="mood-med-grid">
+          <!-- Mood & Stress Emoji Sliders -->
+          <div class="card">
+            <h2 class="card-title">Mood &amp; Stress</h2>
+            <p class="page-subtitle" style="font-size:12.5px;margin-top:2px;">Move the emoji slider or click an expression to select.</p>
+
+            <form id="mood-form" novalidate>
+              <div class="emoji-slider-wrap">
+                <strong class="form-label">Mood level</strong>
+                <div class="emoji-scale mood-7" id="mood-scale">
+                  <button type="button" class="emoji-scale-btn" data-mood-idx="0"><img src="assets/mood-1.png" alt="Very low" /><span>Very low</span></button>
+                  <button type="button" class="emoji-scale-btn" data-mood-idx="1"><img src="assets/mood-2.png" alt="Low" /><span>Low</span></button>
+                  <button type="button" class="emoji-scale-btn" data-mood-idx="2"><img src="assets/mood-3.png" alt="Down" /><span>Down</span></button>
+                  <button type="button" class="emoji-scale-btn" data-mood-idx="3"><img src="assets/mood-4.png" alt="Okay" /><span>Okay</span></button>
+                  <button type="button" class="emoji-scale-btn" data-mood-idx="4"><img src="assets/mood-5.png" alt="Good" /><span>Good</span></button>
+                  <button type="button" class="emoji-scale-btn" data-mood-idx="5"><img src="assets/mood-6.png" alt="Great" /><span>Great</span></button>
+                  <button type="button" class="emoji-scale-btn" data-mood-idx="6"><img src="assets/mood-7.png" alt="Amazing" /><span>Amazing</span></button>
+                </div>
+                <input id="mood-slider" type="range" class="emoji-range" min="0" max="6" step="1" value="3" aria-label="Mood level slider" />
+                <div class="slider-status-pill" id="mood-preview">
+                  <img id="mood-preview-img" src="assets/mood-4.png" alt="" class="hidden" style="width:20px;height:20px;" />
+                  <span>Mood level: <strong id="mood-selected-label">Not selected (move slider or click emoji)</strong></span>
+                </div>
+                <span class="field-error hidden" id="err-mood"></span>
+              </div>
+
+              <div class="emoji-slider-wrap">
+                <strong class="form-label">Stress level</strong>
+                <div class="emoji-scale stress-5" id="stress-scale">
+                  <button type="button" class="emoji-scale-btn" data-stress-idx="0"><img src="assets/stress-1.png" alt="Relaxed" /><span>Relaxed</span></button>
+                  <button type="button" class="emoji-scale-btn" data-stress-idx="1"><img src="assets/mood-4.png" alt="Calm" /><span>Calm</span></button>
+                  <button type="button" class="emoji-scale-btn" data-stress-idx="2"><img src="assets/mood-3.png" alt="Moderate" /><span>Moderate</span></button>
+                  <button type="button" class="emoji-scale-btn" data-stress-idx="3"><img src="assets/stress-4.png" alt="Stressed" /><span>Stressed</span></button>
+                  <button type="button" class="emoji-scale-btn" data-stress-idx="4"><img src="assets/stress-5.png" alt="Very stressed" /><span>Very stressed</span></button>
+                </div>
+                <input id="stress-slider" type="range" class="emoji-range" min="0" max="4" step="1" value="2" aria-label="Stress level slider" />
+                <div class="slider-status-pill" id="stress-preview">
+                  <img id="stress-preview-img" src="assets/mood-3.png" alt="" class="hidden" style="width:20px;height:20px;" />
+                  <span>Stress level: <strong id="stress-selected-label">Not selected (move slider or click emoji)</strong></span>
+                </div>
+                <span class="field-error hidden" id="err-stress"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-sm" style="margin-top:6px;">Save mood &amp; stress</button>
+            </form>
+
+            <div id="mood-success" class="banner banner-success hidden"></div>
+            <div class="output-box" id="mood-output">
+              <h4>Recorded Mood &amp; Stress</h4>
+              <div id="mood-output-text" style="color:var(--muted);">No mood &amp; stress recorded yet.</div>
+            </div>
+          </div>
+
+          <!-- Medication Reminders -->
+          <div class="card">
+            <div class="wellness-card-title">
+              <img src="assets/pill.png" alt="Medication" />
+              <div>
+                <h2 class="card-title">Medication Reminders</h2>
+                <p class="page-subtitle" style="font-size:12.5px;">Manage reminders for medicines you enter.</p>
+              </div>
+            </div>
+
+            <form id="med-form" novalidate style="margin-top:10px;">
+              <div class="form-group">
+                <label class="form-label" for="med-name">Medication name</label>
+                <input id="med-name" name="name" type="text" class="input" placeholder="Enter medicine name" />
+                <span class="field-error hidden" id="err-med-name"></span>
+              </div>
+              <div class="date-row">
+                <div class="form-group">
+                  <label class="form-label" for="med-time">Time</label>
+                  <input id="med-time" name="time" type="time" class="input" />
+                  <span class="field-error hidden" id="err-med-time"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="med-freq">Frequency</label>
+                  <select id="med-freq" name="frequency" class="select">
+                    <option value="">Select frequency</option>
+                    <option value="Daily" selected>Daily</option>
+                    <option value="Twice Daily">Twice Daily</option>
+                    <option value="Every 12 Hours">Every 12 Hours</option>
+                    <option value="Weekly">Weekly</option>
+                    <option value="Selected days">Selected days</option>
+                  </select>
+                  <span class="field-error hidden" id="err-med-freq"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Reminder channels</label>
+                <div class="channels-row">
+                  <label class="checkbox-label"><input type="checkbox" name="channel" value="Email" /> Email</label>
+                  <label class="checkbox-label"><input type="checkbox" name="channel" value="In-app notification" checked /> In-app notification</label>
+                </div>
+                <span class="field-error hidden" id="err-med-channel"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-sm">Save reminder</button>
+            </form>
+
+            <div id="med-success" class="banner banner-success hidden"></div>
+
+            <div class="output-box" id="med-list-output">
+              <h4>Saved Medication Reminders</h4>
+              <div class="reminder-list" id="med-reminder-list">
+                <p style="color:var(--muted);margin:0;">No medication reminders saved yet.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
