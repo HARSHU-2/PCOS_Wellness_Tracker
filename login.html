@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — PCOS Wellness Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-left">
+      <img src="Wellness brand panel.png" alt="PCOS Wellness Tracker — Take charge of your women's health" class="auth-brand-img" />
+    </aside>
+
+    <main class="auth-right">
+      <div class="auth-box">
+        <a class="auth-back-home" href="index.html">&larr; Back to Home</a>
+        <div class="auth-tabs">
+          <a class="auth-tab active" href="login.html" style="text-align:center;">Login</a>
+          <a class="auth-tab" href="signup.html" style="text-align:center;">Register</a>
+        </div>
+        <div class="auth-heading">
+          <h2 id="login-heading">Welcome Back!</h2>
+          <p id="login-subheading">Login to continue your wellness journey</p>
+        </div>
+
+        <form id="login-form" novalidate>
+          <input type="hidden" id="login-mode" value="user" />
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email Address</label>
+            <div class="input-wrap">
+              <span class="input-icon">&#9993;</span>
+              <input id="login-email" name="email" type="email" class="input input-with-icon" placeholder="Email Address" />
+            </div>
+            <span class="field-error hidden" id="err-login-email"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <div class="input-wrap">
+              <span class="input-icon">&#128274;</span>
+              <input id="login-password" name="password" type="password" class="input input-with-icon" placeholder="Password" />
+              <button type="button" class="password-toggle" data-toggle-pass="login-password">Show</button>
+            </div>
+            <span class="field-error hidden" id="err-login-password"></span>
+          </div>
+
+          <div class="auth-row-between">
+            <label class="checkbox-label">
+              <input type="checkbox" name="remember" /> Remember Me
+            </label>
+            <button type="button" id="forgot-pass-btn" class="link-btn">Forgot Password?</button>
+          </div>
+
+          <div id="login-banner" class="banner banner-error hidden" style="margin-bottom:14px;"></div>
+          <button type="submit" id="login-submit-btn" class="btn btn-primary btn-block" style="padding:12px;">Login</button>
+        </form>
+
+        <div id="forgot-pass-box" class="output-box hidden" style="margin-top:12px;">
+          <h4>Reset Password</h4>
+          <p class="page-subtitle" style="font-size:12px;margin:0 0 8px;">Demo local reset: enter your registered email to set a new password.</p>
+          <form id="forgot-pass-form" novalidate>
+            <div class="form-group">
+              <input id="fp-email" type="email" class="input" placeholder="Registered email address" />
+              <span class="field-error hidden" id="err-fp-email"></span>
+            </div>
+            <div class="form-group">
+              <div class="input-wrap">
+                <input id="fp-new-pass" type="password" class="input" placeholder="New password (min 6 characters)" />
+                <button type="button" class="password-toggle" data-toggle-pass="fp-new-pass">Show</button>
+              </div>
+              <span class="field-error hidden" id="err-fp-new-pass"></span>
+            </div>
+            <div class="form-group" style="margin-bottom:8px;">
+              <div class="input-wrap">
+                <input id="fp-confirm-pass" type="password" class="input" placeholder="Confirm new password" />
+                <button type="button" class="password-toggle" data-toggle-pass="fp-confirm-pass">Show</button>
+              </div>
+              <span class="field-error hidden" id="err-fp-confirm-pass"></span>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="submit" class="btn btn-primary btn-sm">Update Password</button>
+              <button type="button" id="forgot-cancel-btn" class="btn btn-outline btn-sm">Cancel</button>
+            </div>
+          </form>
+          <div id="forgot-success" class="banner banner-success hidden"></div>
+        </div>
+
+        <div class="divider-or">or</div>
+        <div class="social-btns">
+          <button type="button" id="google-login-btn" class="btn btn-outline btn-block">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+              <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.08.72-2.45 1.16-4.22 1.16-3.24 0-5.99-2.19-6.97-5.13H1.03v3.14C3.05 21.18 7.21 24 12 24Z"/>
+              <path fill="#FBBC05" d="M5.03 14.02A7.18 7.18 0 0 1 4.65 12c0-.7.13-1.39.38-2.02V6.84H1.03A12 12 0 0 0 0 12c0 1.94.46 3.77 1.03 5.16l4-3.14Z"/>
+              <path fill="#EA4335" d="M12 4.75c1.8 0 3.41.62 4.68 1.83l3.51-3.51C18.07 1.19 15.3 0 12 0 7.21 0 3.05 2.82 1.03 6.84l4 3.14C6.01 6.94 8.76 4.75 12 4.75Z"/>
+            </svg>
+            <span>Login using your Google account</span>
+          </button>
+          <button type="button" id="admin-login-btn" class="btn btn-soft btn-block">Admin Login</button>
+        </div>
+
+        <div id="google-login-box" class="output-box hidden" style="margin-top:12px;">
+          <h4>Demo Google Sign-In</h4>
+          <p class="page-subtitle" style="font-size:12px;margin:0 0 8px;">Simulates Google sign-in locally without real OAuth.</p>
+          <form id="google-login-form" novalidate>
+            <div class="form-group" style="margin-bottom:8px;">
+              <input id="google-email" type="email" class="input" placeholder="Enter your Google email (e.g. name@gmail.com)" />
+              <span class="field-error hidden" id="err-google-email"></span>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="submit" class="btn btn-primary btn-sm">Continue with Google</button>
+              <button type="button" id="google-cancel-btn" class="btn btn-outline btn-sm">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <p style="text-align:center;font-size:13px;color:var(--muted);margin:12px 0 0;">
+          Don't have an account? <a class="link-btn" href="signup.html">Create an account</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
