@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cycle Tracking — PCOS Wellness Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="tracker-shell">
+    <header class="tracker-topbar">
+      <a class="back-dash-btn" href="dashboard.html">&larr; Back to Dashboard</a>
+      <div class="topbar-right">
+        <a class="avatar-pill" href="dashboard.html">
+          <img src="assets/avatar.png" alt="User avatar" />
+          <span id="topbar-user-name">User</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="tracker-body">
+      <aside class="step-rail">
+        <a class="step-item active" href="cycle.html"><span class="step-num">1</span><span>Menstrual Cycle</span></a>
+        <a class="step-item" href="symptoms.html"><span class="step-num">2</span><span>Symptom Tracker</span></a>
+        <a class="step-item" href="wellness.html"><span class="step-num">3</span><span>Activity, Nutrition, Hydration &amp; Sleep</span></a>
+        <a class="step-item" href="mood-medication.html"><span class="step-num">4</span><span>Mood, Stress &amp; Medication</span></a>
+        <div style="margin-top:auto;padding-top:16px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px;">
+          <a class="btn btn-soft btn-sm" href="analytics.html">View Analytics &amp; Reports &rarr;</a>
+          <a class="btn btn-outline btn-sm" href="professionals.html">Find Professionals</a>
+        </div>
+      </aside>
+
+      <section class="tracker-content">
+        <div class="topbar" style="margin-bottom:18px;">
+          <div>
+            <h1 class="page-title">Menstrual Cycle Tracking</h1>
+            <p class="page-subtitle">Record your cycle details</p>
+          </div>
+        </div>
+
+        <div class="cycle-top-grid">
+          <form id="cycle-form" class="card" novalidate>
+            <div class="date-row">
+              <div class="form-group">
+                <label class="form-label" for="cycle-start">Start Date</label>
+                <input id="cycle-start" name="startDate" type="date" class="input" />
+                <span class="field-error hidden" id="err-cycle-start"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cycle-end">End Date</label>
+                <input id="cycle-end" name="endDate" type="date" class="input" />
+                <span class="field-error hidden" id="err-cycle-end"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Flow Intensity</label>
+              <div class="flow-cards">
+                <label class="flow-card">
+                  <input type="radio" name="flow" value="Light" style="display:none;" />
+                  <span class="flow-circle"></span>
+                  <strong>Light</strong>
+                </label>
+                <label class="flow-card">
+                  <input type="radio" name="flow" value="Moderate" checked style="display:none;" />
+                  <span class="flow-circle"></span>
+                  <strong>Moderate</strong>
+                </label>
+                <label class="flow-card">
+                  <input type="radio" name="flow" value="Heavy" style="display:none;" />
+                  <span class="flow-circle"></span>
+                  <strong>Heavy</strong>
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Record &rarr;</button>
+            <div id="cycle-success" class="banner banner-success hidden"></div>
+          </form>
+
+          <div class="cycle-decor-card">
+            <div style="background:#fff;border-radius:16px;padding:18px 22px;box-shadow:var(--shadow-sm);width:100%;max-width:240px;">
+              <div style="font-size:28px;color:var(--pink);letter-spacing:10px;margin-bottom:8px;">&#128167;&#128167;&#128167;</div>
+              <strong style="color:var(--primary-deep);display:block;font-size:15px;">Cycle Summary</strong>
+              <span style="font-size:12.5px;color:var(--muted);"><span id="cycle-count">0</span> records saved</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Cycle History</h2>
+              <p class="page-subtitle" style="font-size:13px;">Your recent menstrual cycle records</p>
+            </div>
+          </div>
+          <div class="history-list" id="cycle-history-list">
+            <p style="color:var(--muted);font-size:13.5px;margin:0;">No cycle records saved yet.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
