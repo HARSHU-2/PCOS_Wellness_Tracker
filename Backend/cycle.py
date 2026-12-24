@@ -1,8 +1,6 @@
 from datetime import date, datetime, timezone
-
 from bson import ObjectId
 from fastapi import APIRouter, Depends, HTTPException
-
 from auth import require_roles
 from database import db, serialize_doc, serialize_list
 from models import CycleCreate, CycleResponse
@@ -71,6 +69,7 @@ def update_cycle(
         "_id": ObjectId(cycle_id),
         "user_id": current_user["_id"],
     })
+
     if not existing:
         raise HTTPException(status_code=404, detail="Cycle record not found")
 
@@ -108,6 +107,7 @@ def delete_cycle(
         "_id": ObjectId(cycle_id),
         "user_id": current_user["_id"],
     })
+    
     if result.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Cycle record not found")
 
