@@ -28,7 +28,9 @@
   --shadow-sm: 0 2px 10px rgba(33, 22, 78, 0.04);
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -37,7 +39,8 @@ html {
   scroll-padding-top: 90px;
 }
 
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
   font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
@@ -52,7 +55,10 @@ a {
   text-decoration: none;
 }
 
-button, input, select, textarea {
+button,
+input,
+select,
+textarea {
   font-family: inherit;
 }
 
@@ -61,98 +67,160 @@ button, input, select, textarea {
 }
 
 /*02. SHARED PATTERNS (COMBINED REUSABLE PROPERTIES)*/
-.app-shell, .tracker-shell, .home-page, .auth-page {
+.app-shell,
+.tracker-shell,
+.home-page,
+.auth-page {
   min-height: 100vh;
 }
 
-.main-area, .tracker-content {
+.main-area,
+.tracker-content {
   width: 100%;
 }
 
-.link-btn, .password-toggle, .back-dash-btn, .auth-tab {
+.link-btn,
+.password-toggle,
+.back-dash-btn,
+.auth-tab {
   border: none;
   background: none;
   cursor: pointer;
 }
 
-.brand-lockup img, .hero-visual img, .about-tile img, .auth-brand-img, .reminder-item img, .wellness-card-title img, .emoji-scale-btn img {
+.brand-lockup img,
+.hero-visual img,
+.about-tile img,
+.auth-brand-img,
+.reminder-item img,
+.wellness-card-title img,
+.emoji-scale-btn img {
   object-fit: contain;
 }
 
-.nav-item, .step-item, .auth-tab, .flow-card, .emoji-scale-btn, .pro-card {
+.nav-item,
+.step-item,
+.auth-tab,
+.flow-card,
+.emoji-scale-btn,
+.pro-card {
   transition: all 0.15s ease;
 }
 
 /*Shared Flexbox Rows, Headers & Wrapping Strips*/
-.topbar, .tracker-topbar, .home-nav, .auth-row-between, .card-header, .consult-row, .pay-summary-pro, .pay-summary-row, .email-confirm-header {
+.topbar,
+.tracker-topbar,
+.home-nav,
+.auth-row-between,
+.card-header,
+.consult-row,
+.pay-summary-pro,
+.pay-summary-row,
+.email-confirm-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-.topbar-right, .home-actions {
+.topbar-right,
+.home-actions {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.role-radios, .quick-actions, .quick-add-row, .quality-radios, .filter-pills, .tag-cloud {
+.role-radios,
+.quick-actions,
+.quick-add-row,
+.quality-radios,
+.filter-pills,
+.tag-cloud {
   display: flex;
   flex-wrap: wrap;
 }
 
-.reminder-list, .pay-summary-list {
+.reminder-list,
+.pay-summary-list {
   display: flex;
   flex-direction: column;
   gap: 9px;
 }
 
 /*Shared 2-Column Grids*/
-.about-mosaic, .date-row, .symptom-grid, .wellness-grid, .pro-bottom-grid, .charts-grid, .symptom-list {
+.about-mosaic,
+.date-row,
+.symptom-grid,
+.wellness-grid,
+.pro-bottom-grid,
+.charts-grid,
+.symptom-list {
   display: grid;
   grid-template-columns: 1fr 1fr;
 }
 
 /*Shared White Cards, Soft Surfaces & Pills*/
-.kpi-card, .card, .quick-actions {
+.kpi-card,
+.card,
+.quick-actions {
   background: #fff;
   border: 1px solid var(--border);
   border-radius: 14px;
 }
 
-.kpi-card, .card, .about-visual, .home-feature-item {
+.kpi-card,
+.card,
+.about-visual,
+.home-feature-item {
   box-shadow: var(--shadow-sm);
 }
 
-.btn-soft, .banner-info, .nav-item.active, .step-item.active, .chip-btn, .pill-tab, .tag-pill, .slider-status-pill {
+.btn-soft,
+.banner-info,
+.nav-item.active,
+.step-item.active,
+.chip-btn,
+.pill-tab,
+.tag-pill,
+.slider-status-pill {
   background: var(--lavender-100);
   color: var(--primary-deep);
 }
 
-.btn-soft:hover, .chip-btn:hover {
+.btn-soft:hover,
+.chip-btn:hover {
   background: var(--lavender-200);
 }
 
-.back-dash-btn:hover, .symptom-item:hover {
+.back-dash-btn:hover,
+.symptom-item:hover {
   background: var(--lavender-50);
 }
 
-.tag-pill.pink, .pro-badge.nutri {
+.tag-pill.pink,
+.pro-badge.nutri {
   background: var(--pink-tint);
   color: #8b2e56;
 }
 
-.avatar-pill, .about-badge, .progress-track, .progress-fill, .emoji-range, .slider-status-pill, .tag-pill {
+.avatar-pill,
+.about-badge,
+.progress-track,
+.progress-fill,
+.emoji-range,
+.slider-status-pill,
+.tag-pill {
   border-radius: 999px;
 }
 
-.page-subtitle, .auth-heading p {
+.page-subtitle,
+.auth-heading p {
   margin: 0;
   font-size: 13px;
   color: var(--muted);
 }
 
-.hero-title .accent, .about-copy h2 .accent {
+.hero-title .accent,
+.about-copy h2 .accent {
   color: var(--pink);
 }
 
@@ -242,7 +310,9 @@ button, input, select, textarea {
   pointer-events: none;
 }
 
-.input, .select, .textarea {
+.input,
+.select,
+.textarea {
   width: 100%;
   padding: 8px 12px;
   border: 1.5px solid var(--border);
@@ -265,13 +335,17 @@ button, input, select, textarea {
   padding-right: 56px;
 }
 
-.input:focus, .select:focus, .textarea:focus {
+.input:focus,
+.select:focus,
+.textarea:focus {
   outline: none;
   border-color: var(--primary);
   box-shadow: 0 0 0 3px rgba(120, 57, 188, 0.12);
 }
 
-.input.is-invalid, .select.is-invalid, .textarea.is-invalid {
+.input.is-invalid,
+.select.is-invalid,
+.textarea.is-invalid {
   border-color: var(--danger);
   background: #fff9fa;
 }
@@ -509,7 +583,8 @@ button, input, select, textarea {
   cursor: pointer;
 }
 
-.step-item:hover, .step-item.active {
+.step-item:hover,
+.step-item.active {
   border-color: var(--lavender-300);
 }
 
@@ -932,7 +1007,8 @@ button, input, select, textarea {
   font-size: 13px;
 }
 
-.checkbox-label, .radio-inline {
+.checkbox-label,
+.radio-inline {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -945,7 +1021,8 @@ button, input, select, textarea {
   gap: 8px;
 }
 
-.checkbox-label input, .radio-inline input {
+.checkbox-label input,
+.radio-inline input {
   width: 16px;
   height: 16px;
   accent-color: var(--primary);
@@ -967,7 +1044,8 @@ button, input, select, textarea {
   font-size: 13px;
 }
 
-.divider-or::before, .divider-or::after {
+.divider-or::before,
+.divider-or::after {
   content: '';
   flex: 1;
   height: 1px;
@@ -1152,7 +1230,10 @@ button, input, select, textarea {
 }
 
 /*09. SYMPTOM TRACKER & DAILY WELLNESS*/
-.symptom-grid, .wellness-grid, .pro-bottom-grid,.charts-grid {
+.symptom-grid,
+.wellness-grid,
+.pro-bottom-grid,
+.charts-grid {
   gap: 14px;
 }
 
@@ -1673,6 +1754,7 @@ button, input, select, textarea {
 
 /*13. RESPONSIVE & PRINT RULES*/
 @media (max-width: 1024px) {
+
   .hero-section,
   .about-card,
   .auth-page,
@@ -1730,6 +1812,7 @@ button, input, select, textarea {
 }
 
 @media print {
+
   .sidebar,
   .tracker-topbar,
   .step-rail,
@@ -1741,4 +1824,87 @@ button, input, select, textarea {
   .app-shell {
     grid-template-columns: 1fr !important;
   }
+}
+
+/*14. FULL-STACK INTEGRATION HELPERS*/
+.table-scroll {
+  overflow-x: auto;
+}
+
+.post-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.post-comments {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--lavender-100);
+}
+
+.comment-item {
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  border: 1px solid var(--lavender-100);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  font-size: 13px;
+}
+
+.comment-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+
+.comment-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.btn-danger-link {
+  color: var(--danger);
+}
+
+.row-delete-btn {
+  border: none;
+  background: transparent;
+  color: var(--danger);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.row-delete-btn:hover {
+  text-decoration: underline;
+}
+
+.history-row-compact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 10px;
+  border: 1px solid var(--lavender-100);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 12.5px;
+}
+
+.status-select {
+  padding: 5px 8px;
+  font-size: 12.5px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--heading);
 }

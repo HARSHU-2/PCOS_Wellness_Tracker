@@ -1,20 +1,25 @@
-
 # Python virtual environment
-/Backend/
 /Backend/venv/
 venv/
+.venv/
 
 # Environment variables and secrets
 .env
+*.env
 /Backend/.env
+!.env.example
+!/Backend/.env.example
 
 # Python cache files
 __pycache__/
 Backend/__pycache__/
 *.pyc
+*.pyo
 
 # IDE settings
 .vscode/
+.idea/
 
-# Temporary files
+# Temporary files and backups
 *.log
+_backup*/

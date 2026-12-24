@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Analytics &amp; Reports — PCOS Wellness Tracker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
+
 <body>
   <div class="app-shell">
     <aside class="sidebar">
@@ -23,7 +26,8 @@
           <a class="nav-item" href="symptoms.html"><span>&#127800;</span><span>Symptom Tracker</span></a>
           <a class="nav-item" href="wellness.html"><span>&#128156;</span><span>Daily Wellness</span></a>
           <a class="nav-item" href="mood-medication.html"><span>&#128138;</span><span>Mood &amp; Medication</span></a>
-          <a class="nav-item active" href="analytics.html"><span>&#128202;</span><span>Analytics &amp; Reports</span></a>
+          <a class="nav-item active" href="analytics.html"><span>&#128202;</span><span>Analytics &amp;
+              Reports</span></a>
           <a class="nav-item" href="professionals.html"><span>&#129658;</span><span>Find Professionals</span></a>
           <a class="nav-item" href="community.html"><span>&#128172;</span><span>Community Forum</span></a>
         </nav>
@@ -33,7 +37,7 @@
           <strong>Need support?</strong>
           <p>Connect with the community or a professional.</p>
         </div>
-        <a class="nav-item" href="login.html"><span>&#10162;</span><span>Logout</span></a>
+        <a class="nav-item" href="login.html" id="logout-link"><span>&#10162;</span><span>Logout</span></a>
       </div>
     </aside>
 
@@ -50,6 +54,8 @@
           </a>
         </div>
       </div>
+
+      <div id="an-error" class="banner banner-error hidden" style="margin-bottom:14px;"></div>
 
       <div class="filter-pills">
         <button type="button" class="pill-tab" data-range="Daily">Daily</button>
@@ -86,13 +92,27 @@
           <h3 class="card-title">Hydration trends</h3>
           <p class="page-subtitle" id="an-hydration-subtitle" style="font-size:13px;">Weekly water intake (litres)</p>
           <div class="bar-chart" id="an-hydration-chart">
-            <div class="bar-col"><span class="bar-val">0.0</span><div class="bar-rect" style="height:4%;"></div><span class="bar-label">M</span></div>
-            <div class="bar-col"><span class="bar-val">0.0</span><div class="bar-rect" style="height:4%;"></div><span class="bar-label">T</span></div>
-            <div class="bar-col"><span class="bar-val">0.0</span><div class="bar-rect" style="height:4%;"></div><span class="bar-label">W</span></div>
-            <div class="bar-col"><span class="bar-val">0.0</span><div class="bar-rect" style="height:4%;"></div><span class="bar-label">T</span></div>
-            <div class="bar-col"><span class="bar-val">0.0</span><div class="bar-rect" style="height:4%;"></div><span class="bar-label">F</span></div>
-            <div class="bar-col"><span class="bar-val">0.0</span><div class="bar-rect" style="height:4%;"></div><span class="bar-label">S</span></div>
-            <div class="bar-col"><span class="bar-val">0.0</span><div class="bar-rect" style="height:4%;"></div><span class="bar-label">S</span></div>
+            <div class="bar-col"><span class="bar-val">0.0</span>
+              <div class="bar-rect" style="height:4%;"></div><span class="bar-label">M</span>
+            </div>
+            <div class="bar-col"><span class="bar-val">0.0</span>
+              <div class="bar-rect" style="height:4%;"></div><span class="bar-label">T</span>
+            </div>
+            <div class="bar-col"><span class="bar-val">0.0</span>
+              <div class="bar-rect" style="height:4%;"></div><span class="bar-label">W</span>
+            </div>
+            <div class="bar-col"><span class="bar-val">0.0</span>
+              <div class="bar-rect" style="height:4%;"></div><span class="bar-label">T</span>
+            </div>
+            <div class="bar-col"><span class="bar-val">0.0</span>
+              <div class="bar-rect" style="height:4%;"></div><span class="bar-label">F</span>
+            </div>
+            <div class="bar-col"><span class="bar-val">0.0</span>
+              <div class="bar-rect" style="height:4%;"></div><span class="bar-label">S</span>
+            </div>
+            <div class="bar-col"><span class="bar-val">0.0</span>
+              <div class="bar-rect" style="height:4%;"></div><span class="bar-label">S</span>
+            </div>
           </div>
         </div>
 
@@ -100,13 +120,27 @@
           <h3 class="card-title">Sleep patterns</h3>
           <p class="page-subtitle" id="an-sleep-subtitle" style="font-size:13px;">Weekly hours of sleep per night</p>
           <div class="bar-chart" id="an-sleep-chart">
-            <div class="bar-col"><span class="bar-val">0</span><div class="bar-rect pink" style="height:4%;"></div><span class="bar-label">M</span></div>
-            <div class="bar-col"><span class="bar-val">0</span><div class="bar-rect pink" style="height:4%;"></div><span class="bar-label">T</span></div>
-            <div class="bar-col"><span class="bar-val">0</span><div class="bar-rect pink" style="height:4%;"></div><span class="bar-label">W</span></div>
-            <div class="bar-col"><span class="bar-val">0</span><div class="bar-rect pink" style="height:4%;"></div><span class="bar-label">T</span></div>
-            <div class="bar-col"><span class="bar-val">0</span><div class="bar-rect pink" style="height:4%;"></div><span class="bar-label">F</span></div>
-            <div class="bar-col"><span class="bar-val">0</span><div class="bar-rect pink" style="height:4%;"></div><span class="bar-label">S</span></div>
-            <div class="bar-col"><span class="bar-val">0</span><div class="bar-rect pink" style="height:4%;"></div><span class="bar-label">S</span></div>
+            <div class="bar-col"><span class="bar-val">0</span>
+              <div class="bar-rect pink" style="height:4%;"></div><span class="bar-label">M</span>
+            </div>
+            <div class="bar-col"><span class="bar-val">0</span>
+              <div class="bar-rect pink" style="height:4%;"></div><span class="bar-label">T</span>
+            </div>
+            <div class="bar-col"><span class="bar-val">0</span>
+              <div class="bar-rect pink" style="height:4%;"></div><span class="bar-label">W</span>
+            </div>
+            <div class="bar-col"><span class="bar-val">0</span>
+              <div class="bar-rect pink" style="height:4%;"></div><span class="bar-label">T</span>
+            </div>
+            <div class="bar-col"><span class="bar-val">0</span>
+              <div class="bar-rect pink" style="height:4%;"></div><span class="bar-label">F</span>
+            </div>
+            <div class="bar-col"><span class="bar-val">0</span>
+              <div class="bar-rect pink" style="height:4%;"></div><span class="bar-label">S</span>
+            </div>
+            <div class="bar-col"><span class="bar-val">0</span>
+              <div class="bar-rect pink" style="height:4%;"></div><span class="bar-label">S</span>
+            </div>
           </div>
         </div>
       </div>
@@ -128,8 +162,10 @@
       <div class="banner banner-success">
         <div>
           <strong style="font-size:16px;display:block;margin-bottom:4px;">General wellness suggestions</strong>
-          <div id="an-suggestion-text">Start recording your cycle, hydration, sleep, and symptoms to see personalized suggestions.</div>
-          <small style="opacity:0.8;display:block;margin-top:6px;">General wellness prompts only; not medical diagnosis or treatment.</small>
+          <div id="an-suggestion-text">Start recording your cycle, hydration, sleep, and symptoms to see personalized
+            suggestions.</div>
+          <small style="opacity:0.8;display:block;margin-top:6px;">General wellness prompts only; not medical diagnosis
+            or treatment.</small>
         </div>
       </div>
     </main>
@@ -137,4 +173,5 @@
 
   <script src="js/main.js"></script>
 </body>
+
 </html>
