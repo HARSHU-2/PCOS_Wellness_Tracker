@@ -1,12 +1,8 @@
-"""
-Backend-only Admin Account Provisioning Script.
-
+""" Backend-only Admin Account Provisioning Script.
 Usage (from Backend/ with venv activated):
     python create_admin.py
-
 Passwords are NEVER hardcoded. Supply the password interactively or via
-the ADMIN_INIT_PASSWORD environment variable.
-"""
+the ADMIN_INIT_PASSWORD environment variable."""
 import getpass
 import os
 import sys
