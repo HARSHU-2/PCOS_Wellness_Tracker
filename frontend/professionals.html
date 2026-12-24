@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Find Professionals — PCOS Wellness Tracker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
+
 <body>
   <div class="app-shell">
     <aside class="sidebar">
@@ -33,7 +36,7 @@
           <strong>Need support?</strong>
           <p>Connect with the community or a professional.</p>
         </div>
-        <a class="nav-item" href="login.html"><span>&#10162;</span><span>Logout</span></a>
+        <a class="nav-item" href="login.html" id="logout-link"><span>&#10162;</span><span>Logout</span></a>
       </div>
     </aside>
 
@@ -51,6 +54,9 @@
         </div>
       </div>
 
+      <div id="booking-error" class="banner banner-error hidden" style="margin-bottom:12px;"></div>
+      <div id="booking-success" class="banner banner-success hidden" style="margin-bottom:12px;"></div>
+
       <div class="filter-pills">
         <button type="button" class="pill-tab active" data-pro-filter="All">All</button>
         <button type="button" class="pill-tab" data-pro-filter="Doctor">Doctors</button>
@@ -58,23 +64,7 @@
       </div>
 
       <div class="pro-grid" id="pro-cards-grid">
-        <div class="pro-card" data-pro-id="pro-1">
-          <div class="pro-badge">DR</div>
-          <h3 style="margin:0 0 4px;font-size:17px;color:var(--heading);">Dr. Priya Sharma</h3>
-          <div style="font-size:12.5px;color:var(--muted);">Gynaecologist</div>
-          <div style="font-size:12.5px;color:var(--text);margin:3px 0 6px;">PCOS &amp; women's health</div>
-          <div style="font-size:13px;font-weight:700;color:var(--primary-deep);margin-bottom:10px;">Consultation fee: &#8377;800</div>
-          <button type="button" class="btn btn-outline btn-sm select-pro-btn">Connect with Doctor</button>
-        </div>
-
-        <div class="pro-card" data-pro-id="pro-2">
-          <div class="pro-badge nutri">NT</div>
-          <h3 style="margin:0 0 4px;font-size:17px;color:var(--heading);">Ms. Ananya Desai</h3>
-          <div style="font-size:12.5px;color:var(--muted);">Clinical Nutritionist</div>
-          <div style="font-size:12.5px;color:var(--text);margin:3px 0 6px;">PCOS nutrition &amp; meal planning</div>
-          <div style="font-size:13px;font-weight:700;color:var(--primary-deep);margin-bottom:10px;">Consultation fee: &#8377;600</div>
-          <button type="button" class="btn btn-outline btn-sm select-pro-btn">Connect with Nutritionist</button>
-        </div>
+        <p style="color:var(--muted);font-size:13.5px;margin:0;">Loading professionals from database...</p>
       </div>
 
       <div class="pro-bottom-grid">
@@ -103,6 +93,12 @@
                   <option value="5:00 PM">5:00 PM</option>
                 </select>
               </div>
+            </div>
+
+            <div class="form-group" style="margin-top:8px;">
+              <label class="form-label" for="book-notes">Notes for professional (optional)</label>
+              <input id="book-notes" name="notes" type="text" maxlength="400" class="input"
+                placeholder="Briefly describe what you'd like to discuss" />
             </div>
 
             <button type="submit" class="btn btn-primary btn-sm">Book Consultation</button>
@@ -136,4 +132,5 @@
 
   <script src="js/main.js"></script>
 </body>
+
 </html>

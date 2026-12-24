@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Community Forum — PCOS Wellness Tracker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
+
 <body>
   <div class="app-shell">
     <aside class="sidebar">
@@ -33,7 +36,7 @@
           <strong>Need support?</strong>
           <p>Connect with the community or a professional.</p>
         </div>
-        <a class="nav-item" href="login.html"><span>&#10162;</span><span>Logout</span></a>
+        <a class="nav-item" href="login.html" id="logout-link"><span>&#10162;</span><span>Logout</span></a>
       </div>
     </aside>
 
@@ -51,50 +54,31 @@
         </div>
       </div>
 
+      <div id="forum-error" class="banner banner-error hidden" style="margin-bottom:12px;"></div>
+      <div id="forum-success" class="banner banner-success hidden" style="margin-bottom:12px;"></div>
+
       <div class="filter-pills">
         <button type="button" class="pill-tab active" data-forum-filter="All">All discussions</button>
         <button type="button" class="pill-tab" data-forum-filter="Questions">Questions</button>
         <button type="button" class="pill-tab" data-forum-filter="Discussion">Experiences</button>
+        <button type="button" class="pill-tab" data-forum-filter="Mine">My posts</button>
+        <button type="button" class="pill-tab" data-forum-filter="Interacted">My interactions</button>
       </div>
 
       <div class="forum-layout">
         <div id="forum-posts-list">
-          <article class="post-card" data-category="Questions">
-            <div class="post-author">Aarohi &bull; <span style="color:var(--muted);font-weight:500;">Questions</span></div>
-            <h3 class="post-title">How do you stay consistent with daily tracking?</h3>
-            <p class="post-body">I am trying to build a simple routine for recording sleep, hydration and activity. What works for you?</p>
-            <div class="post-meta">
-              <button type="button" class="link-btn like-btn">&#9825; Like (<span>12</span>)</button>
-              <span>12 replies</span>
-            </div>
-          </article>
-
-          <article class="post-card" data-category="Discussion">
-            <div class="post-author">Mira &bull; <span style="color:var(--muted);font-weight:500;">Discussion</span></div>
-            <h3 class="post-title">Sharing my weekly wellness routine</h3>
-            <p class="post-body">I started using reminders for water and sleep logging. It has helped me stay more consistent with my records.</p>
-            <div class="post-meta">
-              <button type="button" class="link-btn like-btn">&#9825; Like (<span>8</span>)</button>
-              <span>8 replies</span>
-            </div>
-          </article>
-
-          <article class="post-card" data-category="Questions">
-            <div class="post-author">Sana &bull; <span style="color:var(--muted);font-weight:500;">Questions</span></div>
-            <h3 class="post-title">Any tips for organizing meal records?</h3>
-            <p class="post-body">Looking for easy ways to keep track of meals and food patterns during a busy week.</p>
-            <div class="post-meta">
-              <button type="button" class="link-btn like-btn">&#9825; Like (<span>5</span>)</button>
-              <span>5 replies</span>
-            </div>
-          </article>
+          <div class="card">
+            <p style="color:var(--muted);margin:0;font-size:13.5px;">Loading community posts...</p>
+          </div>
         </div>
 
         <div class="card">
-          <h3 class="card-title">Start a discussion</h3>
-          <p class="page-subtitle" style="font-size:13px;margin:6px 0 14px;">Share a question or experience with the community.</p>
+          <h3 class="card-title" id="forum-form-heading">Start a discussion</h3>
+          <p class="page-subtitle" style="font-size:13px;margin:6px 0 14px;">Share a question or experience with the
+            community.</p>
 
           <form id="forum-post-form" style="margin-bottom:20px;" novalidate>
+            <input type="hidden" id="fp-edit-id" value="" />
             <div class="form-group">
               <label class="form-label" for="fp-cat">Category</label>
               <select id="fp-cat" name="category" class="select">
@@ -104,19 +88,25 @@
             </div>
             <div class="form-group">
               <label class="form-label" for="fp-title">Post title</label>
-              <input id="fp-title" name="title" type="text" class="input" placeholder="Enter topic title" />
+              <input id="fp-title" name="title" type="text" maxlength="140" class="input"
+                placeholder="Enter topic title" />
               <span class="field-error hidden" id="err-fp-title"></span>
             </div>
             <div class="form-group">
               <label class="form-label" for="fp-body">Message</label>
-              <textarea id="fp-body" name="body" rows="3" class="textarea" placeholder="Write your post..."></textarea>
+              <textarea id="fp-body" name="body" rows="3" maxlength="2000" class="textarea"
+                placeholder="Write your post..."></textarea>
               <span class="field-error hidden" id="err-fp-body"></span>
             </div>
-            <button type="submit" class="btn btn-soft btn-sm">Write a post</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="submit" id="fp-submit-btn" class="btn btn-primary btn-sm">Publish Post</button>
+              <button type="button" id="fp-cancel-edit-btn" class="btn btn-outline btn-sm hidden">Cancel Edit</button>
+            </div>
           </form>
 
           <h4 style="margin:0 0 10px;font-size:15px;color:var(--heading);">Community guidelines</h4>
-          <ul style="margin:0;padding-left:18px;font-size:13px;color:var(--text);display:flex;flex-direction:column;gap:8px;">
+          <ul
+            style="margin:0;padding-left:18px;font-size:13px;color:var(--text);display:flex;flex-direction:column;gap:8px;">
             <li>Be respectful and supportive</li>
             <li>Avoid sharing private information</li>
             <li>Do not post medical misinformation</li>
@@ -129,4 +119,5 @@
 
   <script src="js/main.js"></script>
 </body>
+
 </html>
