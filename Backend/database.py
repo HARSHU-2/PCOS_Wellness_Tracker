@@ -11,6 +11,8 @@ load_dotenv(Path(__file__).resolve().parent / ".env")
 
 # Get MongoDB connection URL
 MONGO_URI = os.getenv("MONGO_URI")
+if not MONGO_URI:
+    raise RuntimeError("MONGO_URI is missing from Backend/.env")
 
 # Connect to MongoDB
 client = MongoClient(
