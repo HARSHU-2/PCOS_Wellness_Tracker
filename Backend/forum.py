@@ -236,6 +236,10 @@ def toggle_like(
     if not doc:
         raise HTTPException(status_code=404, detail="Post not found")
 
+    is_admin = current_user.get("role") == "admin"
+    if doc.get("moderation_status") == "Flagged" and not is_admin:
+        raise HTTPException(status_code=403, detail="This post is currently under moderation review")
+
     user_id = str(current_user["_id"])
     liked_by = [str(uid) for uid in (doc.get("liked_by") or [])]
 
@@ -272,6 +276,10 @@ def add_comment(
     doc = posts_collection.find_one({"_id": ObjectId(post_id)})
     if not doc:
         raise HTTPException(status_code=404, detail="Post not found")
+
+    is_admin = current_user.get("role") == "admin"
+    if doc.get("moderation_status") == "Flagged" and not is_admin:
+        raise HTTPException(status_code=403, detail="This post is currently under moderation review")
 
     now = datetime.now(timezone.utc)
     comment = {
