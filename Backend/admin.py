@@ -93,7 +93,12 @@ def create_user(
         "updated_at": now,
     }
 
-    result = users_collection.insert_one(user_doc)
+    try:
+        result = users_collection.insert_one(user_doc)
+    except Exception as e:
+        if getattr(e, "code", None) == 11000:
+            raise HTTPException(status_code=400, detail="Email already registered")
+        raise
     user_id = str(result.inserted_id)
 
     if data.role in ("doctor", "nutritionist"):
@@ -156,7 +161,17 @@ def update_user(
         updates["password"] = hash_password(data.new_password)
         updates["password_updated_at"] = datetime.now(timezone.utc)
 
-    users_collection.update_one({"_id": existing["_id"]}, {"$set": updates})
+    try:
+        users_collection.update_one({"_id": existing["_id"]}, {"$set": updates})
+    except Exception as e:
+        if getattr(e, "code", None) == 11000:
+            raise HTTPException(status_code=400, detail="Email already registered to another account")
+        raise
+
+    # Invalidate pending reset tokens when password, email, or disabled status changes
+    if data.new_password or data.email is not None or data.status == "Disabled":
+        db["password_reset_tokens"].delete_many({"email": existing.get("email")})
+
     updated = users_collection.find_one({"_id": existing["_id"]}, {"password": 0})
     _log_audit(admin_user, "user_updated", "user", user_id, f"Updated user {updated.get('email', '')}")
     item = serialize_doc(updated, exclude=("password",))
@@ -184,6 +199,8 @@ def set_user_status(
         {"_id": existing["_id"]},
         {"$set": {"status": data.status, "updated_at": datetime.now(timezone.utc)}}
     )
+    if data.status == "Disabled":
+        db["password_reset_tokens"].delete_many({"email": existing.get("email")})
     _log_audit(admin_user, "user_status_changed", "user", user_id, f"Set {existing.get('email', '')} status to {data.status}")
     return {"id": user_id, "status": data.status}
 
@@ -265,15 +282,22 @@ def admin_update_professional(
         updates["availability"] = data.availability.strip()
     if data.is_active is not None:
         updates["is_active"] = data.is_active
+    update_ops = {"$set": updates}
     if data.user_id is not None:
         if data.user_id == "":
-            updates["user_id"] = None
+            # Unset rather than setting null so MongoDB's sparse unique index allows multiple unlinked profiles.
+            update_ops["$unset"] = {"user_id": ""}
         elif ObjectId.is_valid(data.user_id):
             updates["user_id"] = ObjectId(data.user_id)
         else:
             raise HTTPException(status_code=400, detail="Invalid linked user_id")
 
-    professionals_collection.update_one({"_id": existing["_id"]}, {"$set": updates})
+    try:
+        professionals_collection.update_one({"_id": existing["_id"]}, update_ops)
+    except Exception as e:
+        if getattr(e, "code", None) == 11000:
+            raise HTTPException(status_code=400, detail="That user account is already linked to a professional profile")
+        raise
     updated = professionals_collection.find_one({"_id": existing["_id"]})
     _log_audit(admin_user, "professional_updated", "professional", pro_id, f"Updated {updated.get('name', '')}")
     return serialize_doc(updated)
