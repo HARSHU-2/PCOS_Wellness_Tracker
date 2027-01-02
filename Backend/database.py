@@ -100,6 +100,7 @@ def ensure_all_indexes():
     db.consultations.create_index([("professional_id", ASCENDING), ("date", DESCENDING)])
     db.consultations.create_index("status")
 
+
     # Admin Audit Logs
     db.admin_audit_logs.create_index([("created_at", DESCENDING)])
     db.admin_audit_logs.create_index("admin_id")
@@ -124,6 +125,7 @@ def seed_default_professionals_if_empty():
             "created_at": now,
             "updated_at": now,
         },
+
         {
             "initials": "NT",
             "name": "Ms. Ananya Desai",
