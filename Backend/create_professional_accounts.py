@@ -1,4 +1,3 @@
-
 from datetime import datetime, timezone
 from getpass import getpass
 
@@ -23,6 +22,7 @@ accounts = [
         "profile_id": "6b2ac580ed938603bec0a1c9",
     },
 ]
+
 
 def main():
     print("Professional account setup")
@@ -136,6 +136,7 @@ def main():
             users.delete_one({"_id": user_id})
 
         raise
+
 
 if __name__ == "__main__":
     main()

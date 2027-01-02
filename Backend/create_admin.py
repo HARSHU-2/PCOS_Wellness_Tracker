@@ -13,6 +13,7 @@ from dotenv import load_dotenv
 
 load_dotenv(Path(__file__).resolve().parent / ".env")
 
+
 from auth import find_user_by_email, hash_password
 from database import check_database_connection, db, ensure_all_indexes
 
