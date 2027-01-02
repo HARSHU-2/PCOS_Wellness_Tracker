@@ -1908,3 +1908,28 @@ textarea {
   background: #fff;
   color: var(--heading);
 }
+
+.admin-form-grid-5 {
+  grid-template-columns: 1fr 1fr 1fr 0.7fr 0.7fr;
+}
+
+.admin-form-grid-pro {
+  grid-template-columns: 1fr 0.8fr 1fr 1fr 0.65fr;
+}
+
+.admin-form-grid-pro-meta {
+  grid-template-columns: 1fr 1fr 0.6fr;
+}
+
+.admin-form-grid-forum {
+  grid-template-columns: 0.7fr 1fr 1.5fr;
+}
+
+@media (max-width: 1024px) {
+  .admin-form-grid-5,
+  .admin-form-grid-pro,
+  .admin-form-grid-pro-meta,
+  .admin-form-grid-forum {
+    grid-template-columns: 1fr;
+  }
+}

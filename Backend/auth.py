@@ -48,13 +48,23 @@ professionals_collection = db["professionals"]
 
 
 def hash_password(password: str) -> str:
+    if not isinstance(password, str) or len(password.encode("utf-8")) > 72:
+        raise ValueError("Password must be a string not exceeding 72 UTF-8 bytes")
     return pwd_context.hash(password)
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    if not hashed_password or len(plain_password.encode("utf-8")) > 72:
+    if (
+        not isinstance(plain_password, str)
+        or not isinstance(hashed_password, str)
+        or not hashed_password
+        or len(plain_password.encode("utf-8")) > 72
+    ):
         return False
-    return pwd_context.verify(plain_password, hashed_password)
+    try:
+        return pwd_context.verify(plain_password, hashed_password)
+    except ValueError:
+        return False
 
 
 def _hash_reset_code(code: str) -> str:
@@ -77,7 +87,12 @@ if not SECRET_KEY:
 
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "30"))
-ENABLE_DEV_RESET_PREVIEW = os.getenv("ENABLE_DEV_RESET_PREVIEW", "false").lower() == "true"
+_APP_ENV = (os.getenv("APP_ENV") or os.getenv("ENVIRONMENT") or os.getenv("ENV") or "development").strip().lower()
+IS_PRODUCTION = _APP_ENV in ("prod", "production")
+ENABLE_DEV_RESET_PREVIEW = (
+    not IS_PRODUCTION
+    and os.getenv("ENABLE_DEV_RESET_PREVIEW", "false").strip().lower() == "true"
+)
 
 
 def create_access_token(data: dict, expires_delta: timedelta | None = None) -> str:
@@ -229,7 +244,13 @@ def request_password_reset(data: ForgotPasswordRequest):
         now = datetime.now(timezone.utc)
         expires_at = now + timedelta(minutes=15)
 
-        reset_tokens_collection.delete_many({"email": existing_user["email"]})
+        reset_tokens_collection.delete_many({
+            "$or": [
+                {"email": normalized_email},
+                {"email": existing_user["email"]},
+                {"user_id": existing_user["_id"]},
+            ]
+        })
         reset_tokens_collection.insert_one({
             "user_id": existing_user["_id"],
             "email": existing_user["email"],
@@ -240,7 +261,7 @@ def request_password_reset(data: ForgotPasswordRequest):
             "expires_at": expires_at,
         })
 
-        if ENABLE_DEV_RESET_PREVIEW:
+        if ENABLE_DEV_RESET_PREVIEW and not IS_PRODUCTION:
             response["dev_reset_code"] = code
 
     return response
@@ -253,13 +274,13 @@ def _perform_verified_reset(data: PasswordResetConfirm):
         raise HTTPException(status_code=400, detail="Passwords do not match")
 
     existing_user = find_user_by_email(normalized_email)
-    if not existing_user:
+    if not existing_user or existing_user.get("status", "Active") != "Active":
         raise HTTPException(status_code=400, detail="Invalid or expired reset code")
 
-    token_doc = reset_tokens_collection.find_one({
-        "email": existing_user["email"],
-        "used": False,
-    })
+    token_doc = reset_tokens_collection.find_one(
+        {"email": existing_user["email"], "used": False},
+        sort=[("created_at", -1)],
+    )
 
     if not token_doc:
         raise HTTPException(
@@ -268,10 +289,17 @@ def _perform_verified_reset(data: PasswordResetConfirm):
         )
 
     expires_at = token_doc.get("expires_at")
-    if isinstance(expires_at, datetime) and expires_at.tzinfo is None:
-        expires_at = expires_at.replace(tzinfo=timezone.utc)
+    if not isinstance(expires_at, datetime):
+        reset_tokens_collection.delete_one({"_id": token_doc["_id"]})
+        raise HTTPException(status_code=400, detail="Reset code has expired. Request a new one.")
 
-    if not expires_at or datetime.now(timezone.utc) > expires_at:
+    if expires_at.tzinfo is None:
+        expires_at = expires_at.replace(tzinfo=timezone.utc)
+    else:
+        expires_at = expires_at.astimezone(timezone.utc)
+
+    now = datetime.now(timezone.utc)
+    if now >= expires_at:
         reset_tokens_collection.delete_one({"_id": token_doc["_id"]})
         raise HTTPException(status_code=400, detail="Reset code has expired. Request a new one.")
 
@@ -279,25 +307,58 @@ def _perform_verified_reset(data: PasswordResetConfirm):
         reset_tokens_collection.delete_one({"_id": token_doc["_id"]})
         raise HTTPException(status_code=429, detail="Too many invalid attempts. Request a new reset code.")
 
-    if not secrets.compare_digest(token_doc.get("code_hash", ""), _hash_reset_code(data.reset_code)):
+    stored_hash = token_doc.get("code_hash")
+    expected_hash = _hash_reset_code(data.reset_code)
+    if not isinstance(stored_hash, str) or not secrets.compare_digest(stored_hash, expected_hash):
         reset_tokens_collection.update_one(
             {"_id": token_doc["_id"]},
             {"$inc": {"attempts": 1}}
         )
         raise HTTPException(status_code=400, detail="Invalid or expired reset code")
 
-    users_collection.update_one(
-        {"_id": existing_user["_id"]},
-        {
-            "$set": {
-                "password": hash_password(data.new_password),
-                "password_updated_at": datetime.now(timezone.utc),
-                "updated_at": datetime.now(timezone.utc),
-            }
-        }
+    # Atomically claim the reset token to prevent concurrent reuse.
+    claimed = reset_tokens_collection.find_one_and_update(
+        {"_id": token_doc["_id"], "code_hash": expected_hash, "used": False},
+        {"$set": {"used": True, "used_at": now}},
     )
+    if not claimed:
+        raise HTTPException(status_code=400, detail="Invalid or expired reset code")
 
-    reset_tokens_collection.delete_many({"email": existing_user["email"]})
+    try:
+        update_result = users_collection.update_one(
+            {"_id": existing_user["_id"], "status": {"$ne": "Disabled"}},
+            {
+                "$set": {
+                    "password": hash_password(data.new_password),
+                    "password_updated_at": now,
+                    "updated_at": now,
+                }
+            }
+        )
+        if (
+            not update_result.acknowledged
+            or update_result.matched_count != 1
+            or update_result.modified_count != 1
+        ):
+            raise RuntimeError("Password update was not applied in MongoDB")
+    except Exception:
+        # Release token claim only if password update did not complete.
+        reset_tokens_collection.update_one(
+            {"_id": token_doc["_id"]},
+            {"$set": {"used": False}, "$unset": {"used_at": ""}},
+        )
+        raise HTTPException(
+            status_code=500,
+            detail="Could not update password. Please try again."
+        )
+
+    reset_tokens_collection.delete_many({
+        "$or": [
+            {"email": normalized_email},
+            {"email": existing_user["email"]},
+            {"user_id": existing_user["_id"]},
+        ]
+    })
 
     return {"message": "Password updated successfully. You can now log in."}
 

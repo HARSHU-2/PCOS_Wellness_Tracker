@@ -628,9 +628,14 @@
 
     const startEl = $('cycle-start');
     const endEl = $('cycle-end');
+    const editIdEl = $('cycle-edit-id');
+    const submitBtn = $('cycle-submit-btn');
+    const cancelEditBtn = $('cycle-cancel-edit-btn');
     const today = todayISO();
     startEl.max = today;
     endEl.max = today;
+
+    let cyclesCache = [];
 
     const calcLength = (s, e) => (s && e && e >= s ? diffDays(s, e) + 1 : null);
     const updatePreview = () => {
@@ -641,19 +646,32 @@
     startEl.addEventListener('input', updatePreview);
     endEl.addEventListener('input', updatePreview);
 
+    const resetCycleForm = () => {
+      cycleForm.reset();
+      if (editIdEl) editIdEl.value = '';
+      if (submitBtn) submitBtn.innerHTML = 'Save Record &rarr;';
+      cancelEditBtn?.classList.add('hidden');
+      clearFormErrors(cycleForm);
+      updatePreview();
+    };
+    cancelEditBtn?.addEventListener('click', resetCycleForm);
+
     const loadCycles = async () => {
       const listEl = $('cycle-history-list');
       try {
-        const records = await apiRequest('/cycles/');
-        $('cycle-count').textContent = records.length;
-        listEl.innerHTML = records.length
-          ? records.map((c) => {
+        cyclesCache = await apiRequest('/cycles/');
+        $('cycle-count').textContent = cyclesCache.length;
+        listEl.innerHTML = cyclesCache.length
+          ? cyclesCache.map((c) => {
             const lenText = c.cycle_length ? `Cycle length: ${c.cycle_length} ${c.cycle_length === 1 ? 'day' : 'days'}` : 'Cycle length: Ongoing';
             return `<div class="history-row">
               <span>${fmtDate(c.start_date)} &ndash; ${fmtDate(c.end_date)}</span>
               <span>${lenText}</span>
               <span>${esc(c.flow_intensity)} flow</span>
-              <button type="button" class="row-delete-btn" data-del-cycle="${esc(c.id)}">Delete</button>
+              <span style="display:inline-flex;gap:6px;align-items:center;">
+                <button type="button" class="link-btn" style="font-size:12px;" data-edit-cycle="${esc(c.id)}">Edit</button>
+                <button type="button" class="row-delete-btn" data-del-cycle="${esc(c.id)}">Delete</button>
+              </span>
             </div>`;
           }).join('')
           : '<p style="color:var(--muted);font-size:13.5px;margin:0;">No cycle records saved yet.</p>';
@@ -665,12 +683,32 @@
     await loadCycles();
 
     $('cycle-history-list').addEventListener('click', async (e) => {
-      const btn = e.target.closest('[data-del-cycle]');
-      if (!btn) return;
+      const editBtn = e.target.closest('[data-edit-cycle]');
+      const delBtn = e.target.closest('[data-del-cycle]');
+      if (editBtn) {
+        const rec = cyclesCache.find((c) => c.id === editBtn.getAttribute('data-edit-cycle'));
+        if (!rec) return;
+        clearFormErrors(cycleForm);
+        hideBanner('cycle-error');
+        hideBanner('cycle-success');
+        if (editIdEl) editIdEl.value = rec.id;
+        startEl.value = String(rec.start_date || '').slice(0, 10);
+        endEl.value = rec.end_date ? String(rec.end_date).slice(0, 10) : '';
+        const flowRadio = cycleForm.querySelector(`input[name="flow"][value="${rec.flow_intensity}"]`);
+        if (flowRadio) flowRadio.checked = true;
+        if (submitBtn) submitBtn.textContent = 'Update Record';
+        cancelEditBtn?.classList.remove('hidden');
+        updatePreview();
+        startEl.focus();
+        return;
+      }
+      if (!delBtn) return;
+      const delId = delBtn.getAttribute('data-del-cycle');
       hideBanner('cycle-error');
       hideBanner('cycle-success');
       try {
-        await apiRequest(`/cycles/${btn.getAttribute('data-del-cycle')}`, { method: 'DELETE' });
+        await apiRequest(`/cycles/${delId}`, { method: 'DELETE' });
+        if (editIdEl && editIdEl.value === delId) resetCycleForm();
         showBanner('cycle-success', 'Cycle record deleted.');
         await loadCycles();
       } catch (error) {
@@ -690,18 +728,21 @@
       if ([showErr('err-cycle-start', startEl, sMsg), showErr('err-cycle-end', endEl, eMsg)].some(Boolean)) return;
 
       const flow = cycleForm.querySelector('input[name="flow"]:checked')?.value || 'Moderate';
+      const editId = editIdEl?.value || '';
+      const payload = {
+        start_date: startEl.value,
+        end_date: endEl.value || null,
+        flow_intensity: flow
+      };
       try {
-        await apiRequest('/cycles/', {
-          method: 'POST',
-          body: JSON.stringify({
-            start_date: startEl.value,
-            end_date: endEl.value || null,
-            flow_intensity: flow
-          })
-        });
-        showBanner('cycle-success', 'Cycle record saved to database.');
-        cycleForm.reset();
-        updatePreview();
+        if (editId) {
+          await apiRequest(`/cycles/${editId}`, { method: 'PUT', body: JSON.stringify(payload) });
+          showBanner('cycle-success', 'Cycle record updated in database.');
+        } else {
+          await apiRequest('/cycles/', { method: 'POST', body: JSON.stringify(payload) });
+          showBanner('cycle-success', 'Cycle record saved to database.');
+        }
+        resetCycleForm();
         await loadCycles();
       } catch (error) {
         showBanner('cycle-error', error.message || 'Failed to save cycle record.');
@@ -1132,11 +1173,25 @@
     });
 
     // Medications
+    const medEditIdEl = $('med-edit-id');
+    const medSubmitBtn = $('med-submit-btn');
+    const medCancelEditBtn = $('med-cancel-edit-btn');
+    let medsCache = [];
+
+    const resetMedForm = () => {
+      medForm.reset();
+      if (medEditIdEl) medEditIdEl.value = '';
+      if (medSubmitBtn) medSubmitBtn.textContent = 'Save reminder';
+      medCancelEditBtn?.classList.add('hidden');
+      clearFormErrors(medForm);
+    };
+    medCancelEditBtn?.addEventListener('click', resetMedForm);
+
     const loadMeds = async () => {
       try {
-        const meds = await apiRequest('/medications/');
-        $('med-reminder-list').innerHTML = meds.length
-          ? meds.map((m) => `
+        medsCache = await apiRequest('/medications/');
+        $('med-reminder-list').innerHTML = medsCache.length
+          ? medsCache.map((m) => `
             <div class="reminder-item" style="justify-content:space-between;align-items:center;">
               <div style="display:flex;gap:10px;align-items:flex-start;">
                 <img src="assets/pill.png" alt="Pill" />
@@ -1145,7 +1200,10 @@
                   <span>${fmtTime(m.time)} &bull; ${esc(m.frequency)} &bull; ${esc((m.channels || []).join(', '))}</span>
                 </div>
               </div>
-              <button type="button" class="row-delete-btn" data-del-med="${esc(m.id)}">Delete</button>
+              <span style="display:inline-flex;gap:6px;align-items:center;flex-shrink:0;">
+                <button type="button" class="link-btn" style="font-size:12px;" data-edit-med="${esc(m.id)}">Edit</button>
+                <button type="button" class="row-delete-btn" data-del-med="${esc(m.id)}">Delete</button>
+              </span>
             </div>
           `).join('')
           : '<p style="color:var(--muted);margin:0;">No medication reminders saved yet.</p>';
@@ -1155,12 +1213,34 @@
     };
 
     $('med-reminder-list').addEventListener('click', async (e) => {
-      const btn = e.target.closest('[data-del-med]');
-      if (!btn) return;
+      const editBtn = e.target.closest('[data-edit-med]');
+      const delBtn = e.target.closest('[data-del-med]');
+      if (editBtn) {
+        const med = medsCache.find((m) => m.id === editBtn.getAttribute('data-edit-med'));
+        if (!med) return;
+        clearFormErrors(medForm);
+        hideBanner('med-error');
+        hideBanner('med-success');
+        if (medEditIdEl) medEditIdEl.value = med.id;
+        $('med-name').value = med.name || '';
+        $('med-dosage').value = med.dosage || '';
+        $('med-time').value = med.time || '';
+        $('med-freq').value = med.frequency || 'Daily';
+        medForm.querySelectorAll('input[name="channel"]').forEach((cb) => {
+          cb.checked = (med.channels || []).includes(cb.value);
+        });
+        if (medSubmitBtn) medSubmitBtn.textContent = 'Update reminder';
+        medCancelEditBtn?.classList.remove('hidden');
+        $('med-name').focus();
+        return;
+      }
+      if (!delBtn) return;
+      const delId = delBtn.getAttribute('data-del-med');
       hideBanner('med-error');
       hideBanner('med-success');
       try {
-        await apiRequest(`/medications/${btn.getAttribute('data-del-med')}`, { method: 'DELETE' });
+        await apiRequest(`/medications/${delId}`, { method: 'DELETE' });
+        if (medEditIdEl && medEditIdEl.value === delId) resetMedForm();
         showBanner('med-success', 'Medication reminder deleted.');
         await loadMeds();
       } catch (error) {
@@ -1188,19 +1268,20 @@
       ].some(Boolean);
       if (bad) return;
 
+      const editId = medEditIdEl?.value || '';
+      const payload = {
+        name: nameEl.value.trim(),
+        dosage: dosageEl.value.trim(),
+        time: timeEl.value,
+        frequency: freqEl.value,
+        channels
+      };
       try {
-        const res = await apiRequest('/medications/', {
-          method: 'POST',
-          body: JSON.stringify({
-            name: nameEl.value.trim(),
-            dosage: dosageEl.value.trim(),
-            time: timeEl.value,
-            frequency: freqEl.value,
-            channels
-          })
-        });
-        showBanner('med-success', res.message || 'Medication reminder saved.');
-        medForm.reset();
+        const res = editId
+          ? await apiRequest(`/medications/${editId}`, { method: 'PUT', body: JSON.stringify(payload) })
+          : await apiRequest('/medications/', { method: 'POST', body: JSON.stringify(payload) });
+        showBanner('med-success', res.message || (editId ? 'Medication reminder updated.' : 'Medication reminder saved.'));
+        resetMedForm();
         await loadMeds();
       } catch (error) {
         showBanner('med-error', error.message || 'Failed to save medication reminder.');
@@ -1643,7 +1724,7 @@
       renderPros();
     });
 
-    document.addEventListener('click', async (e) => {
+    document.querySelector('.main-area')?.addEventListener('click', async (e) => {
       const btn = e.target.closest('[data-cancel-booking]');
       if (!btn) return;
       hideBanner('booking-error');
